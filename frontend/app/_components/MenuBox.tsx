@@ -1,6 +1,6 @@
 "use client";
 
-import { CSSProperties, KeyboardEvent, ReactNode, useRef, useState } from "react";
+import { CSSProperties, ReactNode, useEffect, useRef, useState } from "react";
 import { TransitionLink } from "./Transition";
 
 export type MenuOption = {
@@ -27,24 +27,37 @@ type Props = {
 /**
  * Grid of chunky colored buttons — each option has its own color and icon,
  * mirroring the Gen 3 battle menu (FIGHT red, BAG yellow, POKéMON green, RUN blue).
- * Arrow keys move between options like the in-game cursor.
+ * Arrow keys move between options like the in-game cursor; Enter picks one.
  */
 export function MenuBox({ options, enterDelay = 250 }: Props) {
   const refs = useRef<(HTMLAnchorElement | null)[]>([]);
   const [chosen, setChosen] = useState<string | null>(null);
 
-  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -2, ArrowDown: 2 }[e.key];
-    if (step === undefined) return;
-    const current = refs.current.findIndex((el) => el === document.activeElement);
-    const next = Math.max(0, Math.min(options.length - 1, (current < 0 ? 0 : current + step)));
-    refs.current[next]?.focus();
-    e.preventDefault();
-  };
+  // Listen on the window (not just the grid) so the arrows work straight away,
+  // even when nothing is focused yet — like the in-game cursor. Enter then
+  // activates the focused link natively.
+  useEffect(() => {
+    const steps: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -2, ArrowDown: 2 };
+    const onKeyDown = (e: globalThis.KeyboardEvent) => {
+      const step = steps[e.key];
+      if (step === undefined || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (document.querySelector('[role="dialog"]')) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable]")) return;
+
+      const current = refs.current.findIndex((el) => el === document.activeElement);
+      const next =
+        current < 0 ? 0 : Math.max(0, Math.min(options.length - 1, current + step));
+      refs.current[next]?.focus();
+      e.preventDefault();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [options.length]);
 
   return (
     <div className="pkmn-box px-3 py-3 w-full">
-      <div className="grid grid-cols-2 gap-2.5" onKeyDown={onKeyDown}>
+      <div className="grid grid-cols-2 gap-2.5">
         {options.map((opt, i) => (
           <TransitionLink
             key={opt.href}
