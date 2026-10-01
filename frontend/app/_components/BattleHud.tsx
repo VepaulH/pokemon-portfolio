@@ -1,14 +1,25 @@
+import { CSSProperties } from "react";
 import type { PokemonCard } from "./pokemonData";
 
 type Props = {
   pokemon: PokemonCard;
+  /** Overrides pokemon.hpCurrent — lets the battle screen deal damage. */
+  hp?: number;
   /** Player-side cards show the numeric HP under the bar; opponent cards don't. */
   showHpNumbers?: boolean;
+  /** When the HP bar starts filling up from empty (ms). */
+  fillDelay?: number;
   className?: string;
 };
 
-export function BattleHud({ pokemon, showHpNumbers = false, className = "" }: Props) {
-  const ratio = Math.max(0, Math.min(1, pokemon.hpCurrent / pokemon.hpMax));
+export function BattleHud({
+  pokemon,
+  hp = pokemon.hpCurrent,
+  showHpNumbers = false,
+  fillDelay = 900,
+  className = "",
+}: Props) {
+  const ratio = Math.max(0, Math.min(1, hp / pokemon.hpMax));
   const fillColor =
     ratio > 0.5
       ? "var(--pkmn-hp-green)"
@@ -35,15 +46,21 @@ export function BattleHud({ pokemon, showHpNumbers = false, className = "" }: Pr
         <span className="text-[9px] font-bold text-pkmn-text">HP</span>
         <div className="pkmn-hp-track flex-1">
           <div
-            className="pkmn-hp-fill"
-            style={{ width: `${ratio * 100}%`, background: fillColor }}
+            className="pkmn-hp-fill pkmn-bar-grow"
+            style={
+              {
+                width: `${ratio * 100}%`,
+                background: fillColor,
+                "--bar-delay": `${fillDelay}ms`,
+              } as CSSProperties
+            }
           />
         </div>
       </div>
 
       {showHpNumbers && (
-        <div className="mt-1 text-right text-[10px]">
-          {pokemon.hpCurrent}/{pokemon.hpMax}
+        <div className="mt-1 text-right text-[10px] tabular-nums">
+          {Math.max(0, hp)}/{pokemon.hpMax}
         </div>
       )}
     </div>

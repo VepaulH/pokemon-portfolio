@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 const PETAL_COUNT = 28;
 
@@ -18,10 +18,12 @@ type Petal = {
   wobbleOffset: number;
 };
 
-function makePetal(canvasWidth: number, fromTop = false): Petal {
+/** `canvasHeight` set → scatter across the screen (first frame after a page
+ *  change shouldn't be empty); otherwise spawn just above the top edge. */
+function makePetal(canvasWidth: number, canvasHeight?: number): Petal {
   return {
     x: Math.random() * canvasWidth,
-    y: fromTop ? -20 - Math.random() * 100 : Math.random() * -600,
+    y: canvasHeight ? Math.random() * canvasHeight : -20 - Math.random() * 100,
     size: 6 + Math.random() * 7,
     speedY: 0.6 + Math.random() * 0.8,
     speedX: -0.3 + Math.random() * 0.6,
@@ -61,12 +63,8 @@ export function SakuraFall() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const petalsRef = useRef<Petal[]>([]);
   const rafRef = useRef<number>(0);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => { setMounted(true); }, []);
-
   useEffect(() => {
-    if (!mounted) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -81,7 +79,7 @@ export function SakuraFall() {
     window.addEventListener("resize", resize);
 
     petalsRef.current = Array.from({ length: PETAL_COUNT }, () =>
-      makePetal(canvas.width, false)
+      makePetal(canvas.width, canvas.height)
     );
 
     let tick = 0;
@@ -96,7 +94,7 @@ export function SakuraFall() {
         p.rotation += p.rotationSpeed;
 
         if (p.y > canvas.height + 30) {
-          Object.assign(p, makePetal(canvas.width, true));
+          Object.assign(p, makePetal(canvas.width));
         }
 
         drawPetal(ctx, p);
@@ -111,15 +109,12 @@ export function SakuraFall() {
       cancelAnimationFrame(rafRef.current);
       window.removeEventListener("resize", resize);
     };
-  }, [mounted]);
-
-  if (!mounted) return null;
+  }, []);
 
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none fixed inset-0"
-      style={{ zIndex: 20 }}
+      className="pointer-events-none absolute inset-0"
       aria-hidden
     />
   );

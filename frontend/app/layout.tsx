@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Press_Start_2P } from "next/font/google";
+import { Nunito, Press_Start_2P } from "next/font/google";
 import "./globals.css";
-import { SakuraFall } from "./_components/SakuraFall";
+import { TransitionProvider } from "./_components/Transition";
 
 const pixelFont = Press_Start_2P({
   variable: "--font-pixel",
@@ -10,9 +10,17 @@ const pixelFont = Press_Start_2P({
   display: "swap",
 });
 
+const bodyFont = Nunito({
+  variable: "--font-body",
+  weight: ["600", "700", "800"],
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Pokémon Portfolio",
-  description: "A Pokémon battle themed portfolio.",
+  title: "Vepaul Hariprashad · Pokémon Portfolio",
+  description:
+    "Vepaul Hariprashad — CS + Data Science at UCF. Software engineering, AI research and projects, presented as a Pokémon battle.",
 };
 
 export default function RootLayout({
@@ -23,13 +31,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${pixelFont.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${pixelFont.variable} ${bodyFont.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <SakuraFall />
-        <div className="relative z-10 flex flex-col flex-1">
-          {children}
-        </div>
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+        <TransitionProvider>
+          <div className="relative z-10 flex flex-col flex-1">
+            {children}
+          </div>
+        </TransitionProvider>
       </body>
     </html>
   );

@@ -20,16 +20,22 @@ const wins: Win[] = [
     detail: "Earned President's List recognition at UCF's Burnett Honors College — awarded to students maintaining a 4.0 GPA in a given semester.",
   },
   {
-    title: "NeurIPS 2026 SUBMISSION",
+    title: "ICLR 2027 — UNDER REVIEW",
     subtitle: "Research Achievement",
     emoji: "🧠",
-    detail: "Co-authored a paper submitted to NeurIPS 2026 on layer-freezing configurations in LLMs — contributing visualizations, dataset curation, and model evaluations alongside faculty advisors at UCF's Institute of Artificial Intelligence.",
+    detail: "Co-authored TopoTuner, a paper under review at ICLR 2027 that uses topology to decide which parts of an LLM are worth fine-tuning — competitive with full fine-tuning while training only 1–2% of parameters, and ahead of LoRA in 7 of 9 settings.",
   },
   {
-    title: "RETURNING SWE INTERN — BNY",
+    title: "RETURNING INTERN + TEAM LEAD — BNY",
     subtitle: "Career Achievement",
     emoji: "🏦",
-    detail: "Invited back for a second Software Engineer internship at Bank of New York (Fall 2026) after delivering a multi-agent incident response system that was presented to 50+ BNY employees in the spring term.",
+    detail: "Invited back to BNY for a second internship (Fall 2026), this time as an Infrastructure Engineer Intern and selected as my team's lead — after a spring term building an AI incident-response system presented to 50+ BNY employees.",
+  },
+  {
+    title: "PRESIDENT — ASA @ UCF",
+    subtitle: "Leadership Achievement",
+    emoji: "📊",
+    detail: "Leading UCF's student chapter of the American Statistical Association — 250+ members and an 8-person executive board.",
   },
   {
     title: "TOP 500 — HYPIXEL BEDWARS",
@@ -61,26 +67,23 @@ export default function WinsPage() {
       titleIcon={<TrophyIcon className="w-6 h-6" />}
       backHref="/about"
     >
-      <div className="grid gap-4 md:grid-cols-2">
-        {wins.map((win, i) => (
-          <article key={i} className="pkmn-box px-5 py-4 relative flex flex-col gap-3">
-            <div
-              className="pkmn-section-stripe absolute top-0 left-0 right-0 rounded-none"
-              style={{ "--stripe": ACCENT } as CSSProperties}
-            />
+      <div className="grid gap-4 md:grid-cols-2 pkmn-stagger">
+        {wins.map((win) => (
+          <article
+            key={win.title}
+            className="pkmn-box pkmn-card flex flex-col gap-3"
+            style={{ "--accent": ACCENT } as CSSProperties}
+          >
             <header className="flex items-start gap-3 mt-1">
-              <span
-                className="text-xl inline-flex items-center justify-center w-10 h-10 rounded-md border-2 border-pkmn-box-border shrink-0"
-                style={{ background: ACCENT, color: "#3a2200" }}
-              >
+              <span className="pkmn-tile text-xl" style={{ color: "#3a2200" }}>
                 {win.emoji}
               </span>
               <div className="min-w-0">
                 <h2 className="text-[11px] sm:text-[13px] tracking-wider leading-snug">{win.title}</h2>
-                <p className="mt-0.5 text-[9px] sm:text-[10px] text-pkmn-text-muted">{win.subtitle}</p>
+                <p className="mt-1 text-[9px] sm:text-[10px] text-pkmn-text-muted">{win.subtitle}</p>
               </div>
             </header>
-            <p className="text-[11px] sm:text-[12px] leading-relaxed flex-1">{win.detail}</p>
+            <p className="pkmn-prose flex-1">{win.detail}</p>
           </article>
         ))}
       </div>

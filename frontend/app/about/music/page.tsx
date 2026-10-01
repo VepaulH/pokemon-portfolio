@@ -43,41 +43,50 @@ export default function MusicPage() {
       titleIcon={<MusicIcon className="w-6 h-6" />}
       backHref="/about"
     >
-      <div className="grid gap-4 md:grid-cols-2">
-        {shelves.map((shelf, i) => (
-          <article key={i} className="pkmn-box px-5 py-4 relative flex flex-col gap-3">
-            <div
-              className="pkmn-section-stripe absolute top-0 left-0 right-0 rounded-none"
-              style={{ "--stripe": ACCENT } as CSSProperties}
-            />
+      <div className="grid gap-4 md:grid-cols-2 pkmn-stagger">
+        {shelves.map((shelf) => (
+          <article
+            key={shelf.genre}
+            className="pkmn-box pkmn-card flex flex-col gap-3"
+            style={{ "--accent": ACCENT } as CSSProperties}
+          >
             <header className="flex items-center gap-3 mt-1">
-              <span
-                className="text-xl inline-flex items-center justify-center w-10 h-10 rounded-md border-2 border-pkmn-box-border shrink-0"
-                style={{ background: ACCENT, color: "white" }}
-              >
-                {shelf.emoji}
-              </span>
+              <span className="pkmn-tile text-xl">{shelf.emoji}</span>
               <h2 className="text-[11px] sm:text-[13px] tracking-wider">{shelf.genre}</h2>
+              <Equalizer />
             </header>
 
             <div className="flex flex-wrap gap-1.5">
               {shelf.artists.map((artist) => (
                 <span
                   key={artist}
-                  className="text-[9px] sm:text-[10px] px-2 py-1 rounded-sm border-2 border-pkmn-box-border"
-                  style={{ background: ACCENT_DARK, color: "white" }}
+                  className="pkmn-tag transition-transform hover:-translate-y-0.5 hover:rotate-[-2deg]"
+                  style={{ "--tag-bg": ACCENT_DARK, "--tag-fg": "white" } as CSSProperties}
                 >
                   {artist}
                 </span>
               ))}
             </div>
 
-            <p className="text-[11px] sm:text-[12px] leading-relaxed text-pkmn-text-muted flex-1">
-              {shelf.note}
-            </p>
+            <p className="pkmn-prose text-pkmn-text-muted flex-1">{shelf.note}</p>
           </article>
         ))}
       </div>
     </PageFrame>
+  );
+}
+
+/** Tiny bouncing equalizer bars — "now playing" flair. */
+function Equalizer() {
+  return (
+    <span aria-hidden className="ml-auto flex items-end gap-[3px] h-4">
+      {[0, 1, 2, 3].map((i) => (
+        <span
+          key={i}
+          className="pkmn-eq w-[4px] rounded-sm"
+          style={{ background: ACCENT, "--eq-delay": `${i * -0.27}s` } as CSSProperties}
+        />
+      ))}
+    </span>
   );
 }

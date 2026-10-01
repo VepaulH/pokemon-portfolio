@@ -1,6 +1,7 @@
 import { CSSProperties } from "react";
 import { PageFrame } from "../../_components/PageFrame";
 import { ClubIcon } from "../../_components/MenuIcons";
+import { Bullets } from "../../_components/EntryDetail";
 
 const ACCENT = "var(--pkmn-skills)";
 const ACCENT_DARK = "var(--pkmn-skills-dark)";
@@ -9,18 +10,30 @@ type Club = {
   name: string;
   role: string;
   dates: string;
-  description: string;
   emoji: string;
+  /** Optional one-liner shown under the role. */
+  hook?: string;
+  description: string;
+  bullets?: string[];
+  /** Span both columns. */
+  featured?: boolean;
 };
 
 const clubs: Club[] = [
   {
-    name: "AMERICAN STATISTICAL ASSOCIATION — UCF",
+    name: "AMERICAN STATISTICAL ASSOCIATION @ UCF",
     role: "PRESIDENT",
-    dates: "PRESENT",
+    dates: "AUG 2026 — PRESENT",
     emoji: "📊",
+    hook: "Building a home for students who love data.",
     description:
-      "Leading the UCF chapter of the ASA — setting the direction for events, connecting members with data science resources, and bridging the gap between stats coursework and real-world applications.",
+      "I lead UCF's student chapter of the American Statistical Association, a club of 250+ members, with an 8-person executive board. My focus this year is turning a large membership into an active community through hands-on technical programming.",
+    bullets: [
+      "Setting the semester's direction for events and technical programming with the executive board.",
+      "Hosted our first general body meeting of the year with 30+ attendees.",
+      "Organizing joint projects with the Math and Quant Finance clubs, and planning a spring datathon.",
+    ],
+    featured: true,
   },
   {
     name: "UCF VIDEO GAME MUSIC ENSEMBLE",
@@ -58,32 +71,35 @@ export default function ClubsPage() {
       titleIcon={<ClubIcon className="w-6 h-6" />}
       backHref="/about"
     >
-      <div className="grid gap-4 md:grid-cols-2">
-        {clubs.map((club, i) => (
-          <article key={i} className="pkmn-box px-5 py-4 relative flex flex-col gap-3">
-            <div
-              className="pkmn-section-stripe absolute top-0 left-0 right-0 rounded-none"
-              style={{ "--stripe": ACCENT } as CSSProperties}
-            />
+      <div className="grid gap-4 md:grid-cols-2 pkmn-stagger">
+        {clubs.map((club) => (
+          <article
+            key={club.name}
+            className={`pkmn-box pkmn-card flex flex-col gap-3 ${club.featured ? "md:col-span-2" : ""}`}
+            style={{ "--accent": ACCENT } as CSSProperties}
+          >
             <header className="flex items-start gap-3 mt-1">
-              <span
-                className="text-2xl inline-flex items-center justify-center w-10 h-10 rounded-md border-2 border-pkmn-box-border shrink-0"
-                style={{ background: ACCENT, color: "white" }}
-              >
-                {club.emoji}
-              </span>
-              <div className="min-w-0">
+              <span className="pkmn-tile text-2xl">{club.emoji}</span>
+              <div className="min-w-0 flex-1">
                 <h2 className="text-[11px] sm:text-[12px] tracking-wider leading-snug">{club.name}</h2>
-                <p className="mt-0.5 text-[10px] sm:text-[11px] text-pkmn-text-muted">{club.role}</p>
+                <p className="mt-1 text-[10px] sm:text-[11px] text-pkmn-text-muted">{club.role}</p>
               </div>
+              <span
+                className="pkmn-tag hidden sm:inline-flex"
+                style={{ "--tag-bg": ACCENT, "--tag-fg": "#0e2a0e" } as CSSProperties}
+              >
+                {club.dates}
+              </span>
             </header>
             <span
-              className="self-start text-[9px] sm:text-[10px] px-2 py-1 rounded-sm border-2 border-pkmn-box-border"
-              style={{ background: ACCENT, color: "#0e2a0e" }}
+              className="pkmn-tag self-start sm:hidden"
+              style={{ "--tag-bg": ACCENT, "--tag-fg": "#0e2a0e" } as CSSProperties}
             >
               {club.dates}
             </span>
-            <p className="text-[11px] sm:text-[12px] leading-relaxed flex-1">{club.description}</p>
+            {club.hook && <p className="pkmn-prose italic text-pkmn-text-muted">{club.hook}</p>}
+            <p className="pkmn-prose flex-1">{club.description}</p>
+            {club.bullets && <Bullets items={club.bullets} color={ACCENT_DARK} />}
           </article>
         ))}
       </div>

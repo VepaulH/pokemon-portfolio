@@ -6,6 +6,8 @@
  * lives in /public — swap the filename in `BG_IMAGE` if you want a different one.
  */
 
+import { SakuraFall } from "./SakuraFall";
+
 const BG_IMAGE = "/MTFGvNm-anime-forest-background.jpg";
 
 type Props = {
@@ -27,14 +29,13 @@ export function HoennScene({ dim = 0.15, blur = 0 }: Props) {
     >
       {/* Background image — covers the entire viewport */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 pkmn-kenburns"
         style={{
           backgroundImage: `url(${BG_IMAGE})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
           filter: blur > 0 ? `blur(${blur}px)` : undefined,
-          transform: blur > 0 ? "scale(1.04)" : undefined, // hide blur edge bleed
         }}
       />
 
@@ -54,6 +55,8 @@ export function HoennScene({ dim = 0.15, blur = 0 }: Props) {
             "radial-gradient(ellipse at 50% 60%, transparent 55%, rgba(20,40,15,0.18) 100%)",
         }}
       />
+
+      <SakuraFall />
     </div>
   );
 }

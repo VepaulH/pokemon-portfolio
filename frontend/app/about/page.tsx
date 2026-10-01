@@ -11,12 +11,11 @@ import {
   TrophyIcon,
   BackArrowIcon,
 } from "../_components/MenuIcons";
-import Link from "next/link";
+import { trainerName } from "../_components/pokemonData";
 
 const ACCENT = "var(--pkmn-about)";
-const ACCENT_DARK = "var(--pkmn-about-dark)";
 
-const menuOptions: [MenuOption, MenuOption, MenuOption, MenuOption] = [
+const menuOptions: MenuOption[] = [
   {
     label: "TRAINER",
     href: "/about/trainer",
@@ -49,8 +48,32 @@ const menuOptions: [MenuOption, MenuOption, MenuOption, MenuOption] = [
     fg: "#ffffff",
     icon: <MusicIcon className="w-5 h-5" />,
   },
+  {
+    label: "POKéDEX",
+    href: "/about/pokemon",
+    bg: "var(--pkmn-accent-red)",
+    dark: "#8b0000",
+    fg: "#ffffff",
+    icon: <PokedexIcon className="w-4 h-4" />,
+  },
+  {
+    label: "WINS",
+    href: "/about/wins",
+    bg: "var(--pkmn-hp-yellow)",
+    dark: "#b89000",
+    fg: "#3a2200",
+    icon: <TrophyIcon className="w-4 h-4" />,
+  },
+  {
+    label: "BACK TO HOME",
+    href: "/",
+    bg: "var(--pkmn-box-border)",
+    dark: "#000000",
+    fg: "#ffffff",
+    icon: <BackArrowIcon className="w-4 h-4" />,
+    wide: true,
+  },
 ];
-
 
 export default function AboutMenuPage() {
   return (
@@ -60,24 +83,21 @@ export default function AboutMenuPage() {
         <div className="pkmn-console w-full max-w-[860px]">
           <div className="pkmn-console-screen">
             <div
-              className="relative w-full overflow-hidden rounded-sm flex items-center justify-center"
-              style={{ aspectRatio: "5 / 3", background: "rgba(20,40,80,0.55)" }}
+              className="pkmn-ball-pattern relative w-full overflow-hidden rounded-sm flex items-center justify-center"
+              style={{ aspectRatio: "5 / 3" }}
             >
-              <div
-                className="pkmn-box px-6 py-5 text-center"
-                style={{ "--stripe": ACCENT } as CSSProperties}
-              >
+              <div className="pkmn-box pkmn-pop px-6 py-5 text-center" style={{ "--delay": "250ms" } as CSSProperties}>
                 <div className="flex items-center justify-center gap-3 mb-2">
                   <span
-                    className="inline-flex items-center justify-center w-10 h-10 rounded-md border-2 border-pkmn-box-border"
-                    style={{ background: ACCENT, color: "white" }}
+                    className="pkmn-tile pkmn-spin-in"
+                    style={{ "--accent": ACCENT, "--delay": "450ms" } as CSSProperties}
                   >
                     <TrainerCardIcon className="w-6 h-6" />
                   </span>
-                  <span className="text-[16px] sm:text-[20px] tracking-widest">ABOUT ME</span>
+                  <h1 className="text-[16px] sm:text-[20px] tracking-widest">ABOUT ME</h1>
                 </div>
                 <p className="text-[10px] sm:text-[11px] text-pkmn-text-muted">
-                  CHOOSE A CATEGORY
+                  CHOOSE A CATEGORY<span className="pkmn-blink">_</span>
                 </p>
               </div>
             </div>
@@ -85,47 +105,13 @@ export default function AboutMenuPage() {
 
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-9 gap-3">
             <div className="sm:col-span-5">
-              <DialogBox showContinueArrow>
+              <DialogBox showContinueArrow typewriter startDelay={600} className="h-full">
                 What would you like to know about{" "}
-                <span style={{ color: ACCENT }}>VEPAUL</span>?
+                <span style={{ color: ACCENT }}>{trainerName}</span>?
               </DialogBox>
             </div>
-            <div className="sm:col-span-4 flex flex-col gap-2">
-              <MenuBox options={menuOptions} />
-              <div className="pkmn-box px-3 py-3 w-full">
-                <div className="grid grid-cols-2 gap-2.5">
-                  <Link
-                    href="/about/pokemon"
-                    className="pkmn-btn text-[9px] sm:text-[10px] tracking-wider"
-                    style={{ "--btn-bg": "var(--pkmn-accent-red)", "--btn-fg": "#ffffff", "--btn-dark": "#8b0000" } as CSSProperties}
-                  >
-                    <span className="inline-flex items-center justify-center w-6 h-6 rounded-md shrink-0" style={{ background: "rgba(255,255,255,0.85)", color: "#8b0000" }}>
-                      <PokedexIcon className="w-4 h-4" />
-                    </span>
-                    <span className="whitespace-nowrap leading-none">POKéDEX</span>
-                  </Link>
-                  <Link
-                    href="/about/wins"
-                    className="pkmn-btn text-[9px] sm:text-[10px] tracking-wider"
-                    style={{ "--btn-bg": "var(--pkmn-hp-yellow)", "--btn-fg": "#3a2200", "--btn-dark": "#b89000" } as CSSProperties}
-                  >
-                    <span className="inline-flex items-center justify-center w-6 h-6 rounded-md shrink-0" style={{ background: "rgba(255,255,255,0.85)", color: "#b89000" }}>
-                      <TrophyIcon className="w-4 h-4" />
-                    </span>
-                    <span className="whitespace-nowrap leading-none">WINS</span>
-                  </Link>
-                  <Link
-                    href="/"
-                    className="pkmn-btn col-span-2 text-[9px] sm:text-[10px] tracking-wider"
-                    style={{ "--btn-bg": "var(--pkmn-box-border)", "--btn-fg": "#ffffff", "--btn-dark": "#000000" } as CSSProperties}
-                  >
-                    <span className="inline-flex items-center justify-center w-6 h-6 rounded-md shrink-0" style={{ background: "rgba(255,255,255,0.85)", color: "#000000" }}>
-                      <BackArrowIcon className="w-4 h-4" />
-                    </span>
-                    <span className="whitespace-nowrap leading-none">BACK TO HOME</span>
-                  </Link>
-                </div>
-              </div>
+            <div className="sm:col-span-4">
+              <MenuBox options={menuOptions} enterDelay={350} />
             </div>
           </div>
         </div>
