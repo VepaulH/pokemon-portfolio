@@ -1,6 +1,7 @@
 import { CSSProperties } from "react";
 import { PageFrame } from "../../_components/PageFrame";
 import { TrainerCardIcon, PersonIcon } from "../../_components/MenuIcons";
+import { RESUME_URL } from "../../_components/resume";
 
 const ACCENT = "var(--pkmn-about)";
 const ACCENT_DARK = "var(--pkmn-about-dark)";
@@ -20,7 +21,7 @@ const trainer = {
 };
 
 const bio = [
-  "I'm a CS + Data Science student at UCF's Burnett Honors College (GPA: 3.88). Right now I'm serving as President of the American Statistical Association chapter at UCF — a role that keeps me equally close to code and to people.",
+  "I'm a CS + Data Science student at UCF's Burnett Honors College (GPA: 3.89). Right now I'm serving as President of the American Statistical Association chapter at UCF — a role that keeps me equally close to code and to people.",
   "This fall I'm back at BNY as an Infrastructure Engineer Intern, leading our intern team, and my research on topology-guided LLM fine-tuning (TopoTuner) is under review at ICLR 2027. My work spans multi-agent systems, anomaly detection, and LLM weight analysis — I'm drawn to problems where the engineering decisions actually matter.",
   "I'm looking for SWE or Data Science roles where I can keep building useful products and learning from people who've been doing this longer than I have. If you're working on something interesting in tech, data, or the student founder space, let's connect.",
 ];
@@ -64,6 +65,7 @@ export default function TrainerPage() {
             <Row label="EMAIL" value={trainer.contact.email} href={`mailto:${trainer.contact.email}`} />
             <Row label="GITHUB" value={trainer.contact.github} href={`https://${trainer.contact.github}`} />
             <Row label="LINKED" value={trainer.contact.linkedin} href={`https://${trainer.contact.linkedin}`} />
+            <Row label="RESUME" value="VIEW PDF" href={RESUME_URL} />
           </dl>
         </aside>
 
@@ -93,7 +95,7 @@ function Row({ label, value, href }: { label: string; value: string; href?: stri
         {href ? (
           <a
             href={href}
-            target={href.startsWith("http") ? "_blank" : undefined}
+            target={href.startsWith("mailto:") ? undefined : "_blank"}
             rel="noopener noreferrer"
             className="underline decoration-2 underline-offset-2 hover:text-pkmn-about-dark"
             style={{ textDecorationColor: ACCENT }}

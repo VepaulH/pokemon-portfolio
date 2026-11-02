@@ -7,6 +7,7 @@ import { CardModal } from "./_components/CardModal";
 import { DialogBox } from "./_components/DialogBox";
 import { HoennScene } from "./_components/HoennScene";
 import { MenuBox, type MenuOption } from "./_components/MenuBox";
+import { ResumeButton } from "./_components/ResumeButton";
 import {
   BadgeIcon,
   LightningIcon,
@@ -281,7 +282,7 @@ export default function BattleScreen() {
           <div className="mt-2 grid grid-cols-1 sm:grid-cols-9 gap-3">
             <div className="sm:col-span-4">
               <DialogBox
-                key={lineKey}
+                key={`line-${lineKey}`}
                 typewriter
                 startDelay={line.delay ?? 0}
                 showContinueArrow
@@ -295,12 +296,15 @@ export default function BattleScreen() {
             </div>
           </div>
 
-          <p
-            className="pkmn-rise mt-3 text-center text-[8px] sm:text-[9px] tracking-wider text-white/85"
-            style={{ "--delay": "1200ms" } as CSSProperties}
+          <div
+            className="pkmn-rise mt-3 flex flex-col sm:flex-row items-center justify-between gap-2"
+            style={{ "--delay": "900ms" } as CSSProperties}
           >
-            TIP: CLICK THE POKéMON · ARROW KEYS + ENTER WORK TOO
-          </p>
+            <ResumeButton />
+            <p className="text-center sm:text-right text-[8px] sm:text-[9px] tracking-wider text-white/85">
+              TIP: CLICK THE POKéMON · ARROW KEYS + ENTER WORK TOO
+            </p>
+          </div>
         </div>
       </div>
     </>

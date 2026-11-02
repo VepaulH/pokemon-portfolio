@@ -23,8 +23,7 @@ type Experience = Entry & {
   current?: boolean;
   /** Badge color, like the different gym badges. */
   badgeColor: string;
-  logoDomain?: string; // e.g. "bny.com" — used for logo fetch
-  logoInitial?: string; // fallback letter if no domain
+  logoInitial?: string; // letter shown on the org tile
 };
 
 const experiences: Experience[] = [
@@ -35,18 +34,18 @@ const experiences: Experience[] = [
     dateRange: "AUG 2026 — PRESENT",
     current: true,
     badgeColor: "#f6b800",
-    logoDomain: "bny.com",
     logoInitial: "B",
     hook: "Leading an intern team on cloud and network infrastructure for internal banking systems.",
-    meta: ["TEAM LEAD"],
+    meta: ["TEAM LEAD", "5-MEMBER TEAM", "SEMESTER-LONG PROJECT"],
     overview:
-      "I returned to BNY for a second internship, this time on the infrastructure side, and was selected as my team's lead. I coordinate our planning and own the cloud and network workstream, defining infrastructure as code with Terraform.",
+      "I returned to BNY for a second internship, this time on the infrastructure side, and was selected as my team's lead. I coordinate our planning and lead cloud and network design for a semester-long project: a highly available 3-tier Azure architecture for an internal banking application, written as infrastructure as code in Terraform.",
     builtLabel: "WHAT I'M DOING",
     built: [
       "Leading task planning for the team and presenting our mid-term progress on project scope and architecture to engineering stakeholders.",
-      "Owning the cloud and network workstream, provisioning environments as code with Terraform.",
+      "Leading cloud and network design for our 5-member team, writing the infrastructure as code in Terraform.",
+      "Designing a 3-tier Azure architecture (web, application and data tiers) for an internal banking application, with redundancy at each tier for high availability.",
     ],
-    stack: ["Terraform", "Cloud", "Networking"],
+    stack: ["Azure", "Terraform", "Networking"],
     note: "In progress — outcomes coming as the project ships.",
   },
   {
@@ -55,7 +54,6 @@ const experiences: Experience[] = [
     location: "REMOTE",
     dateRange: "JUN 2026 — JUL 2026",
     badgeColor: "#62d26f",
-    logoDomain: "servicenow.com",
     logoInitial: "S",
     hook: "Hands-on exposure to enterprise development and infrastructure ecosystems.",
     meta: [],
@@ -73,22 +71,22 @@ const experiences: Experience[] = [
     location: "ORLANDO, FL",
     dateRange: "JAN 2026 — APR 2026",
     badgeColor: "#e23b3b",
-    logoDomain: "bny.com",
     logoInitial: "B",
     hook: "An AI incident-response team that finds faults, proposes fixes, and digs for root causes.",
     meta: ["4-PERSON TEAM"],
     overview:
-      "When a service misbehaves, engineers lose time jumping between monitoring tools to find out why. Our team built a system that detects anomalies in real time and hands them to AI agents that suggest fixes and trace root causes. I owned the fault detection and the agent design.",
+      "When a service misbehaves, engineers lose time jumping between monitoring tools to find out why. Our team built a system that detects anomalies in real time and hands them to AI agents that suggest fixes and trace root causes. I owned fault detection and agent design end to end for the 4-agent system.",
     built: [
       "Anomaly detection: an Isolation Forest (300+ trees) trained on 4,000+ telemetry points across 8 features, flagging latency and Docker faults across 4 services and triggering the response pipeline.",
       "A two-stage agent system: a first agent packages AppDynamics data to propose targeted fixes; if that fails, a 3-agent system uses Prometheus context and Git history to surface root causes and alternatives.",
-      "A Google Gemini fallback that queries incident and anomaly context from a PostgreSQL database.",
+      "A Google Gemini fallback that queries incident and anomaly context from PostgreSQL with SQL.",
+      "A React and Grafana dashboard showing time-series telemetry across all 4 services.",
     ],
     results: [
       "Resolved 500+ injected faults across fault-injection tests.",
-      "Presented the final demo and system design to 50+ BNY employees and fielded live questions on architecture tradeoffs.",
+      "Presented the final demo and system design to 40+ BNY employees and fielded live questions on architecture tradeoffs.",
     ],
-    stack: ["Python", "scikit-learn", "AppDynamics", "Grafana", "Prometheus", "Docker", "Google Gemini", "PostgreSQL", "Git", "Jira"],
+    stack: ["Python", "scikit-learn", "React", "AppDynamics", "Grafana", "Prometheus", "Docker", "Google Gemini", "PostgreSQL", "Git", "Jira"],
   },
   {
     role: "SOFTWARE ENGINEER INTERN",
@@ -96,7 +94,6 @@ const experiences: Experience[] = [
     location: "ORLANDO, FL",
     dateRange: "DEC 2025 — JAN 2026",
     badgeColor: "#2f7fe6",
-    logoDomain: "ucf.edu",
     logoInitial: "U",
     hook: "Predicting glovebox safety risks before they happen.",
     meta: ["MIXED EMERGING TECHNOLOGY INTEGRATION LAB"],
@@ -105,9 +102,10 @@ const experiences: Experience[] = [
     built: [
       "A Python digital twin simulating 3,600+ timesteps of glovebox telemetry.",
       "A feature selection process using regression analysis and variance inflation factor (VIF), reducing 8+ system variables to a statistically validated set.",
-      "An Isolation Forest model with temporal persistence to catch sustained anomalies rather than one-off spikes.",
+      "A logistic regression classifier that predicts whether the space is safe.",
+      "Temporal persistence on the Isolation Forest, so it flags only sustained anomalies rather than one-off spikes.",
     ],
-    results: ["0.9 ROC-AUC for short-horizon risk prediction."],
+    results: ["0.9 ROC-AUC predicting whether the space was safe."],
     stack: ["Python", "scikit-learn", "Pandas", "NumPy", "Matplotlib"],
   },
   {
@@ -116,10 +114,9 @@ const experiences: Experience[] = [
     location: "ORLANDO, FL",
     dateRange: "MAR 2025 — JUN 2026",
     badgeColor: "#a55dd8",
-    logoDomain: "ucf.edu",
     logoInitial: "U",
     hook: "Using topology to decide which parts of an LLM are worth training.",
-    meta: ["UNDER REVIEW AT ICLR 2027"],
+    meta: ["ON ARXIV", "UNDER REVIEW AT ICLR 2027"],
     overview:
       "Full fine-tuning updates every weight in a large language model, which is expensive. LoRA cuts the cost but doesn't say which parts of the model actually need to change. TopoTuner treats each attention projection matrix as a point cloud and tracks how its topological shape changes during fine-tuning, measured with persistent homology and Wasserstein distances. It learns which matrices to freeze, and that freezing profile transfers to new datasets.",
     builtLabel: "WHAT I DID",
@@ -141,7 +138,6 @@ const experiences: Experience[] = [
     location: "ORLANDO, FL",
     dateRange: "APR 2025 — JUL 2026",
     badgeColor: "#e8749a",
-    logoDomain: "ucf.edu",
     logoInitial: "U",
     hook: "Mentoring incoming Honors CS freshmen.",
     meta: ["15 MENTEES"],
@@ -227,7 +223,7 @@ export default function ExperiencePage() {
                   onClick={() => toggle(i)}
                 >
                   <div className="flex items-start gap-3 w-full">
-                    <OrgLogo domain={exp.logoDomain} initial={exp.logoInitial} accent={ACCENT_DARK} />
+                    <OrgLogo initial={exp.logoInitial} accent={ACCENT_DARK} />
                     <div className="min-w-0 flex-1">
                       <h2 className="text-[11px] sm:text-[13px] tracking-wider leading-snug">
                         {exp.role}

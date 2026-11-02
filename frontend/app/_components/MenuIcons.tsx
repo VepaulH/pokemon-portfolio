@@ -161,3 +161,17 @@ export function ClubIcon({ className = "" }: IconProps) {
     </svg>
   );
 }
+
+/** Rolled scroll — represents the RESUME key item. */
+export function ScrollIcon({ className = "" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden>
+      <rect x="5" y="4" width="14" height="16" rx="1.5" fill="currentColor" opacity="0.25" stroke="currentColor" strokeWidth="1.5" />
+      <rect x="3" y="2.5" width="18" height="3.5" rx="1.75" fill="currentColor" />
+      <rect x="3" y="18" width="18" height="3.5" rx="1.75" fill="currentColor" />
+      <rect x="8" y="8.5" width="8" height="1.5" fill="currentColor" />
+      <rect x="8" y="11.5" width="8" height="1.5" fill="currentColor" opacity="0.7" />
+      <rect x="8" y="14.5" width="5" height="1.5" fill="currentColor" opacity="0.7" />
+    </svg>
+  );
+}

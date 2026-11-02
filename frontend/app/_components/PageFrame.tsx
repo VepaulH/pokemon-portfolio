@@ -1,6 +1,7 @@
 import { CSSProperties, ReactNode } from "react";
 import { HoennScene } from "./HoennScene";
 import { BackArrowIcon } from "./MenuIcons";
+import { ResumeButton } from "./ResumeButton";
 import { TransitionLink } from "./Transition";
 
 type Props = {
@@ -23,7 +24,7 @@ type Props = {
 
 /**
  * Shared frame for sub-pages — Hoenn scene behind, a colored top stripe, the
- * section title card on the left, and a persistent BACK button on the right.
+ * section title card on the left, and persistent RESUME + BACK buttons on the right.
  * Direct children rise in one after another.
  */
 export function PageFrame({
@@ -72,26 +73,32 @@ export function PageFrame({
               </div>
             </div>
 
-            <TransitionLink
-              href={backHref}
-              accent={accent}
-              className="pkmn-btn group text-[11px] sm:text-[12px] tracking-wider"
-              style={
-                {
-                  "--btn-bg": accent,
-                  "--btn-dark": accentDark,
-                  "--btn-fg": "#ffffff",
-                } as CSSProperties
-              }
-            >
-              <span
-                className="pkmn-btn-icon transition-transform group-hover:-translate-x-0.5"
-                style={{ color: accentDark }}
+            {/* Side by side on desktop; stacked + icon-only on phones so the title keeps its room */}
+            <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
+              <ResumeButton variant="header" className="flex-1 justify-center" />
+
+              <TransitionLink
+                href={backHref}
+                accent={accent}
+                aria-label="Back"
+                className="pkmn-btn group flex-1 justify-center text-[11px] sm:text-[12px] tracking-wider"
+                style={
+                  {
+                    "--btn-bg": accent,
+                    "--btn-dark": accentDark,
+                    "--btn-fg": "#ffffff",
+                  } as CSSProperties
+                }
               >
-                <BackArrowIcon className="w-4 h-4" />
-              </span>
-              BACK
-            </TransitionLink>
+                <span
+                  className="pkmn-btn-icon transition-transform group-hover:-translate-x-0.5"
+                  style={{ color: accentDark }}
+                >
+                  <BackArrowIcon className="w-4 h-4" />
+                </span>
+                <span className="hidden sm:inline">BACK</span>
+              </TransitionLink>
+            </div>
           </div>
 
           <div className="flex-1 flex flex-col gap-4 pkmn-stagger">{children}</div>

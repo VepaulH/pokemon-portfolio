@@ -44,6 +44,29 @@ const projects: Project[] = [
   },
   {
     no: "#002",
+    name: "GATESMITH",
+    sprite: 681, // Aegislash — guards the gate; nothing gets past unverified
+    hook: "A quality check for quantum circuits — before you pay for hardware time.",
+    meta: ["KNIGHT HACKS", "OCT 2026", "3-PERSON TEAM"],
+    overview:
+      "Quantum hardware time is expensive, and a Qiskit circuit can compile into far larger, noisier code than its source suggests. Gatesmith scores each circuit on a target device across several compile seeds, diagnoses where the cost comes from, and benchmarks it against public circuit suites. An improvement loop then lets AI models propose rewrites, but the engine decides: every proposal has to stay in scope, be proven equivalent, and score strictly better before it counts.",
+    built: [
+      "The FastAPI backend, with a durable SQLite job queue and asynchronous workers running on Docker.",
+      "The \"AI proposes, engine decides\" loop, where circuit rewrites from 4 open-weight LLMs must pass exact equivalence checks before they're accepted.",
+      "CI/CD in GitHub Actions that deploys only commits passing nearly 1,000 tests.",
+    ],
+    results: [
+      "Equivalence checks caught 102 of 104 invalid LLM rewrites before they could count.",
+      "Every deploy gated on a suite of nearly 1,000 passing tests.",
+    ],
+    stack: ["Python", "FastAPI", "SQLite", "Docker", "GitHub Actions", "Qiskit", "Hugging Face"],
+    links: [
+      { label: "GITHUB", href: "https://github.com/GatesmithKnightHacks/Gatesmith" },
+      { label: "SITE", href: "https://gatesmith.work" },
+    ],
+  },
+  {
+    no: "#003",
     name: "SIGNALFORGE",
     sprite: 65, // Alakazam — foresight
     hook: "A team of AI agents that researches prediction markets for you.",
@@ -59,7 +82,7 @@ const projects: Project[] = [
     links: [{ label: "GITHUB", href: "https://github.com/sewonm/BerkeleyAIHackathon2026" }],
   },
   {
-    no: "#003",
+    no: "#004",
     name: "OBI",
     sprite: 295, // Exploud — all about sound
     hook: "Search for sounds by describing them in plain words.",
@@ -78,7 +101,7 @@ const projects: Project[] = [
     links: [{ label: "GITHUB", href: "https://github.com/team-obi/OBI" }],
   },
   {
-    no: "#004",
+    no: "#005",
     name: "GREENCART",
     sprite: 470, // Leafeon — green choices
     hook: "Grocery shopping that weighs health and sustainability, not just price.",
@@ -97,7 +120,7 @@ const projects: Project[] = [
     // TODO: add { label: "GITHUB", href: ... }
   },
   {
-    no: "#005",
+    no: "#006",
     name: "TOUCHGRASS",
     sprite: 252, // Treecko — go outside
     hook: "Nature scavenger hunt powered by AI image recognition — go touch grass.",
@@ -161,7 +184,7 @@ export default function ProjectsPage() {
       <div className="pkmn-dex">
         {/* Device top — lens + status LEDs */}
         <div className="flex items-center gap-3 mb-3">
-          <span key={scanKey} className={`pkmn-dex-lens ${scanKey ? "is-scanning" : ""}`} />
+          <span key={`lens-${scanKey}`} className={`pkmn-dex-lens ${scanKey ? "is-scanning" : ""}`} />
           <span className="pkmn-dex-led" style={{ background: "#ff6b6b" }} />
           <span className="pkmn-dex-led" style={{ background: "#ffd93d" }} />
           <span className="pkmn-dex-led" style={{ background: "#6bd96b" }} />
@@ -202,9 +225,9 @@ export default function ProjectsPage() {
 
           {/* Detail screen */}
           <div ref={screenRef} className="pkmn-box pkmn-dex-screen scroll-mt-4">
-            {scanKey > 0 && <div key={scanKey} className="pkmn-dex-screen-sweep" />}
+            {scanKey > 0 && <div key={`sweep-${scanKey}`} className="pkmn-dex-screen-sweep" />}
             <div
-              key={selected}
+              key={`entry-${selected}`}
               className="px-5 py-5 flex flex-col gap-4 pkmn-stagger"
               style={{ "--stagger-base": "60ms" } as CSSProperties}
             >

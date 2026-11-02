@@ -29,13 +29,13 @@ const wins: Win[] = [
     title: "RETURNING INTERN + TEAM LEAD — BNY",
     subtitle: "Career Achievement",
     emoji: "🏦",
-    detail: "Invited back to BNY for a second internship (Fall 2026), this time as an Infrastructure Engineer Intern and selected as my team's lead — after a spring term building an AI incident-response system presented to 50+ BNY employees.",
+    detail: "Invited back to BNY for a second internship (Fall 2026), this time as an Infrastructure Engineer Intern and selected as my team's lead — after a spring term building an AI incident-response system presented to 40+ BNY employees.",
   },
   {
     title: "PRESIDENT — ASA @ UCF",
     subtitle: "Leadership Achievement",
     emoji: "📊",
-    detail: "Leading UCF's student chapter of the American Statistical Association — 250+ members and an 8-person executive board.",
+    detail: "Leading UCF's student chapter of the American Statistical Association — 250+ members and an 11-person executive board.",
   },
   {
     title: "TOP 500 — HYPIXEL BEDWARS",

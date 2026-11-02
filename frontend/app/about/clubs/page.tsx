@@ -27,10 +27,11 @@ const clubs: Club[] = [
     emoji: "📊",
     hook: "Building a home for students who love data.",
     description:
-      "I lead UCF's student chapter of the American Statistical Association, a club of 250+ members, with an 8-person executive board. My focus this year is turning a large membership into an active community through hands-on technical programming.",
+      "I lead UCF's student chapter of the American Statistical Association, a club of 250+ members, with an 11-person executive board. My focus this year is turning a large membership into an active community through hands-on technical programming.",
     bullets: [
       "Setting the semester's direction for events and technical programming with the executive board.",
       "Hosted our first general body meeting of the year with 30+ attendees.",
+      "Rebuilt the club's planning processes when the prior board went inactive, keeping events and operations on track.",
       "Organizing joint projects with the Math and Quant Finance clubs, and planning a spring datathon.",
     ],
     featured: true,

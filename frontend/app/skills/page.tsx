@@ -44,6 +44,8 @@ const moves: Move[] = [
   { name: "JAVA",        type: "LANGUAGE", pp: 2, ppMax: 10, power: 75 },
   { name: "C",           type: "LANGUAGE", pp: 2, ppMax: 10, power: 70 },
   { name: "SQL",         type: "LANGUAGE", pp: 2, ppMax: 10, power: 72 },
+  { name: "JAVASCRIPT",  type: "LANGUAGE", pp: 2, ppMax: 10, power: 80 },
+  { name: "C++",         type: "LANGUAGE", pp: 1, ppMax: 10, power: 65 },
   { name: "REACT",       type: "FRONTEND", pp: 2, ppMax: 10, power: 88 },
   { name: "NEXT.JS",     type: "FRONTEND", pp: 2, ppMax: 10, power: 85 },
   { name: "TAILWIND",    type: "FRONTEND", pp: 2, ppMax: 10, power: 80 },
@@ -51,8 +53,13 @@ const moves: Move[] = [
   { name: "POSTGRESQL",  type: "DATA",     pp: 2, ppMax: 10, power: 72 },
   { name: "PYTORCH",     type: "DATA",     pp: 2, ppMax: 10, power: 78 },
   { name: "NUMPY/PANDAS",type: "DATA",     pp: 2, ppMax: 10, power: 85 },
+  { name: "SCIKIT-LEARN",type: "DATA",     pp: 2, ppMax: 10, power: 80 },
   { name: "SLURM/LINUX", type: "INFRA",    pp: 1, ppMax: 10, power: 70 },
+  { name: "AZURE",       type: "INFRA",    pp: 1, ppMax: 10, power: 60 },
+  { name: "TERRAFORM",   type: "INFRA",    pp: 1, ppMax: 10, power: 65 },
+  { name: "DOCKER",      type: "INFRA",    pp: 1, ppMax: 10, power: 70 },
   { name: "GITHUB",      type: "TOOLING",  pp: 3, ppMax: 10, power: 90 },
+  { name: "GITHUB ACTIONS", type: "TOOLING", pp: 1, ppMax: 10, power: 70 },
 ];
 
 const FILTERS: ("ALL" | SkillType)[] = [
