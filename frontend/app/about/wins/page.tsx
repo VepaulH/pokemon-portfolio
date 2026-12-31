@@ -14,16 +14,22 @@ type Win = {
 
 const wins: Win[] = [
   {
-    title: "PRESIDENT'S LIST — UCF",
+    title: "PRESIDENT'S + DEAN'S LIST — UCF",
     subtitle: "Academic Excellence",
     emoji: "🎓",
-    detail: "Earned President's List recognition at UCF's Burnett Honors College — awarded to students maintaining a 4.0 GPA in a given semester.",
+    detail: "Named to both the President's List (a 4.0 semester GPA) and the Dean's List at UCF's Burnett Honors College, with a 3.89 cumulative GPA.",
+  },
+  {
+    title: "BRIGHT FUTURES + UCF MERIT SCHOLAR",
+    subtitle: "Scholarships",
+    emoji: "🏅",
+    detail: "Bright Futures Scholar and recipient of the UCF Merit Scholarship.",
   },
   {
     title: "ICLR 2027 — UNDER REVIEW",
     subtitle: "Research Achievement",
     emoji: "🧠",
-    detail: "Co-authored TopoTuner, a paper under review at ICLR 2027 that uses topology to decide which parts of an LLM are worth fine-tuning — competitive with full fine-tuning while training only 1–2% of parameters, and ahead of LoRA in 7 of 9 settings.",
+    detail: "Co-authored TopoTuner, a paper on arXiv and under review at ICLR 2027 that uses topology to decide which parts of an LLM are worth fine-tuning — competitive with full fine-tuning while training only 1–2% of parameters, and ahead of LoRA in 7 of 9 settings.",
   },
   {
     title: "RETURNING INTERN + TEAM LEAD — BNY",
@@ -35,7 +41,7 @@ const wins: Win[] = [
     title: "PRESIDENT — ASA @ UCF",
     subtitle: "Leadership Achievement",
     emoji: "📊",
-    detail: "Leading UCF's student chapter of the American Statistical Association — 250+ members and an 11-person executive board.",
+    detail: "Leading UCF's student chapter of the American Statistical Association — 250+ members and an 11-person executive board — including an 8-member Chess Analytics project built on millions of Lichess games.",
   },
   {
     title: "TOP 500 — HYPIXEL BEDWARS",

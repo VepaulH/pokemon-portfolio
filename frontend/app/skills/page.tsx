@@ -27,6 +27,7 @@ type SkillType =
   | "BACKEND"
   | "DATA"
   | "INFRA"
+  | "AI"
   | "TOOLING";
 
 const typeStyles: Record<SkillType, { bg: string; fg: string }> = {
@@ -35,6 +36,7 @@ const typeStyles: Record<SkillType, { bg: string; fg: string }> = {
   BACKEND: { bg: "var(--pkmn-grass-dark)", fg: "white" },
   DATA: { bg: "var(--pkmn-hp-yellow)", fg: "var(--pkmn-text)" },
   INFRA: { bg: "var(--pkmn-box-border)", fg: "white" },
+  AI: { bg: "#a55dd8", fg: "white" },
   TOOLING: { bg: "var(--pkmn-dirt)", fg: "var(--pkmn-text)" },
 };
 
@@ -54,12 +56,24 @@ const moves: Move[] = [
   { name: "PYTORCH",     type: "DATA",     pp: 2, ppMax: 10, power: 78 },
   { name: "NUMPY/PANDAS",type: "DATA",     pp: 2, ppMax: 10, power: 85 },
   { name: "SCIKIT-LEARN",type: "DATA",     pp: 2, ppMax: 10, power: 80 },
+  { name: "QISKIT",      type: "DATA",     pp: 1, ppMax: 10, power: 60 },
+  { name: "SQLITE",      type: "DATA",     pp: 1, ppMax: 10, power: 70 },
+  { name: "MONGODB",     type: "DATA",     pp: 1, ppMax: 10, power: 65 },
+  { name: "REDIS",       type: "DATA",     pp: 1, ppMax: 10, power: 60 },
+  { name: "QDRANT",      type: "DATA",     pp: 1, ppMax: 10, power: 65 },
   { name: "SLURM/LINUX", type: "INFRA",    pp: 1, ppMax: 10, power: 70 },
   { name: "AZURE",       type: "INFRA",    pp: 1, ppMax: 10, power: 60 },
   { name: "TERRAFORM",   type: "INFRA",    pp: 1, ppMax: 10, power: 65 },
   { name: "DOCKER",      type: "INFRA",    pp: 1, ppMax: 10, power: 70 },
-  { name: "GITHUB",      type: "TOOLING",  pp: 3, ppMax: 10, power: 90 },
+  { name: "PROMETHEUS/GRAFANA", type: "INFRA", pp: 1, ppMax: 10, power: 70 },
+  { name: "VERCEL",      type: "INFRA",    pp: 1, ppMax: 10, power: 75 },
+  { name: "LLM FINE-TUNING", type: "AI",   pp: 2, ppMax: 10, power: 75 },
+  { name: "AI AGENTS",   type: "AI",       pp: 1, ppMax: 10, power: 80 },
+  { name: "CLAUDE API/GEMINI", type: "AI", pp: 1, ppMax: 10, power: 80 },
+  { name: "GIT/GITHUB",  type: "TOOLING",  pp: 3, ppMax: 10, power: 90 },
   { name: "GITHUB ACTIONS", type: "TOOLING", pp: 1, ppMax: 10, power: 70 },
+  { name: "JIRA/AGILE",  type: "TOOLING",  pp: 1, ppMax: 10, power: 75 },
+  { name: "CLAUDE CODE", type: "TOOLING",  pp: 1, ppMax: 10, power: 85 },
 ];
 
 const FILTERS: ("ALL" | SkillType)[] = [

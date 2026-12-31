@@ -30,19 +30,20 @@ const clubs: Club[] = [
       "I lead UCF's student chapter of the American Statistical Association, a club of 250+ members, with an 11-person executive board. My focus this year is turning a large membership into an active community through hands-on technical programming.",
     bullets: [
       "Setting the semester's direction for events and technical programming with the executive board.",
-      "Hosted our first general body meeting of the year with 30+ attendees.",
+      "Hosted the club's first general body meeting with 30+ attendees.",
       "Rebuilt the club's planning processes when the prior board went inactive, keeping events and operations on track.",
-      "Organizing joint projects with the Math and Quant Finance clubs, and planning a spring datathon.",
+      "Organizing joint technical projects with the Math and Quant Finance clubs, and planning a datathon.",
+      "Leading an 8-member Chess Analytics project that uses millions of Lichess games to study how people play chess: tilt, openings by rating, a \"Guess Your Rating\" model, and a human-like move-prediction bot.",
     ],
     featured: true,
   },
   {
     name: "UCF VIDEO GAME MUSIC ENSEMBLE",
-    role: "MEMBER — SAXOPHONE",
+    role: "MEMBER — TENOR SAXOPHONE",
     dates: "AUG 2024 — PRESENT",
     emoji: "🎷",
     description:
-      "Two years playing saxophone in UCF's VGM Ensemble — performing arrangements from iconic video game soundtracks. From Zelda to Pokemon, if it has a melody, we've probably covered it.",
+      "Two years playing tenor sax in UCF's VGM Ensemble — performing arrangements from iconic video game soundtracks. From Zelda to Pokemon, if it has a melody, we've probably covered it.",
   },
   {
     name: "UCF ROCK CLIMBING CLUB",
@@ -58,7 +59,7 @@ const clubs: Club[] = [
     dates: "AUG 2024 — PRESENT",
     emoji: "⚔️",
     description:
-      "Competed in KnightHacks VIII — UCF's flagship hackathon — where my team built TouchGrass, a nature scavenger hunt powered by Google Gemini's image recognition API over 36 hours.",
+      "Competing in UCF's flagship hackathon: at KnightHacks VIII my team built TouchGrass, a nature scavenger hunt powered by Gemini image recognition, and at Knight Hacks in Oct 2026 we built Gatesmith, a quantum circuit optimization platform.",
   },
 ];
 

@@ -8,7 +8,7 @@ const ACCENT_DARK = "var(--pkmn-about-dark)";
 
 const trainer = {
   name: "VEPAUL HARIPRASHAD",
-  title: "SWE · RESEARCHER · ASA PRESIDENT",
+  title: "SOFTWARE · INFRA · ML ENGINEER",
   hometown: "ORLANDO, FL",
   age: "20",
   startedJourney: "2024",
@@ -21,10 +21,29 @@ const trainer = {
 };
 
 const bio = [
-  "I'm a CS + Data Science student at UCF's Burnett Honors College (GPA: 3.89). Right now I'm serving as President of the American Statistical Association chapter at UCF — a role that keeps me equally close to code and to people.",
-  "This fall I'm back at BNY as an Infrastructure Engineer Intern, leading our intern team, and my research on topology-guided LLM fine-tuning (TopoTuner) is under review at ICLR 2027. My work spans multi-agent systems, anomaly detection, and LLM weight analysis — I'm drawn to problems where the engineering decisions actually matter.",
-  "I'm looking for SWE or Data Science roles where I can keep building useful products and learning from people who've been doing this longer than I have. If you're working on something interesting in tech, data, or the student founder space, let's connect.",
+  "I'm a Computer Science and Data Science student in the Burnett Honors College at the University of Central Florida (Class of 2028, GPA 3.89). I like building systems that are reliable, observable, and smart enough to catch problems before people do — from cloud infrastructure and AI incident response to LLM fine-tuning research.",
+  "This fall I returned to BNY as an Infrastructure Engineer Intern, leading network design for a 3-tier Azure architecture, after a spring there building an AI incident-response system. My research on topology-guided LLM fine-tuning (TopoTuner) is on arXiv and under review at ICLR 2027, and I'm President of the American Statistical Association chapter at UCF.",
+  "Outside of tech, I play tenor sax in UCF's Video Game Music Ensemble, rock climb, and am learning Japanese.",
+  "I'm looking for software, infrastructure and ML roles where I can keep building useful products and learning from people who've been doing this longer than I have. If you're working on something interesting in tech, data, or the student founder space, let's connect.",
 ];
+
+const education = {
+  school: "UNIVERSITY OF CENTRAL FLORIDA — BURNETT HONORS COLLEGE",
+  degree: "B.S. Computer Science and Data Science",
+  dates: "AUG 2024 — MAY 2028",
+  gpa: "GPA 3.89/4.0",
+  coursework: [
+    "Data Structures and Algorithms",
+    "Object-Oriented Programming",
+    "Systems Software",
+    "Computer Logic and Organization",
+    "Artificial Intelligence",
+    "Big Data Analytics",
+    "Statistics I–III",
+    "Data Visualization",
+  ],
+  honors: ["President's List", "Dean's List", "Bright Futures Scholar", "UCF Merit Scholarship"],
+};
 
 export default function TrainerPage() {
   return (
@@ -59,6 +78,7 @@ export default function TrainerPage() {
             <Row label="FROM" value={trainer.hometown} />
             <Row label="AGE" value={trainer.age} />
             <Row label="JOURNEY" value={trainer.startedJourney} />
+            <Row label="CLASS" value="UCF '28" />
             <Row label="FAV TYPE" value={trainer.favoriteType} />
           </dl>
           <dl className="mt-1 pt-3 space-y-2 text-[10px]" style={{ borderTop: `2px solid ${ACCENT}` }}>
@@ -82,8 +102,48 @@ export default function TrainerPage() {
             </p>
           ))}
         </article>
+
+        <article
+          className="pkmn-box pkmn-card md:col-span-3 flex flex-col gap-3"
+          style={{ "--accent": ACCENT } as CSSProperties}
+        >
+          <header className="flex flex-wrap items-start gap-3 mt-1">
+            <span className="pkmn-tile text-xl">🎓</span>
+            <div className="min-w-0 flex-1">
+              <h2 className="text-[11px] sm:text-[13px] tracking-wider leading-snug">{education.school}</h2>
+              <p className="pkmn-prose mt-1">{education.degree}</p>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <span className="pkmn-tag" style={{ "--tag-bg": ACCENT, "--tag-fg": "white" } as CSSProperties}>
+                {education.dates}
+              </span>
+              <span className="pkmn-tag">{education.gpa}</span>
+            </div>
+          </header>
+          <div className="grid gap-3 md:grid-cols-2">
+            <TagGroup label="RELEVANT COURSEWORK" items={education.coursework} />
+            <TagGroup label="HONORS" items={education.honors} />
+          </div>
+        </article>
       </div>
     </PageFrame>
+  );
+}
+
+function TagGroup({ label, items }: { label: string; items: string[] }) {
+  return (
+    <section className="flex flex-col gap-2">
+      <h3 className="text-[10px] tracking-widest">
+        <span style={{ color: ACCENT_DARK }}>▶</span> {label}
+      </h3>
+      <div className="flex flex-wrap gap-1.5">
+        {items.map((item) => (
+          <span key={item} className="pkmn-tag">
+            {item}
+          </span>
+        ))}
+      </div>
+    </section>
   );
 }
 

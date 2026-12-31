@@ -28,10 +28,18 @@ const hobbies: Hobby[] = [
     photo: true,
   },
   {
-    title: "SAXOPHONE",
+    title: "BUILDING HARDWARE",
+    emoji: "🔧",
+    subtitle: "ESP32 · Coming soon",
+    bullets: ["Current build: an ESP32 climbing force tracker"],
+    photo: true,
+  },
+  {
+    title: "TENOR SAXOPHONE",
     emoji: "🎷",
-    subtitle: "UCF Video Game Music Ensemble · Aug 2024 — Present",
+    subtitle: "~10 years playing · UCF Video Game Music Ensemble since Aug 2024",
     bullets: [
+      "About 10 years on tenor sax",
       "2 years performing with UCF's Video Game Music Ensemble",
       "Repertoire spans Zelda, classic game OSTs, and other game soundtracks",
       "Favorite thing about VGM: meeting other talented people with similar interests!",
@@ -47,6 +55,12 @@ const hobbies: Hobby[] = [
       "Favorites: Attack on Titan, Black Clover, and Hunter x Hunter",
       "Currently watching: Vinland Saga and Naruto",
     ],
+  },
+  {
+    title: "LEARNING JAPANESE",
+    emoji: "🗾",
+    subtitle: "In progress",
+    bullets: ["Currently learning Japanese"],
   },
 ];
 

@@ -31,22 +31,20 @@ const experiences: Experience[] = [
     role: "INFRASTRUCTURE ENGINEER INTERN",
     org: "BNY",
     location: "ORLANDO, FL",
-    dateRange: "AUG 2026 — PRESENT",
-    current: true,
+    dateRange: "AUG 2026 — NOV 2026",
     badgeColor: "#f6b800",
     logoInitial: "B",
-    hook: "Leading an intern team on cloud and network infrastructure for internal banking systems.",
+    hook: "Network design for a highly available 3-tier Azure architecture, written in Terraform.",
     meta: ["TEAM LEAD", "5-MEMBER TEAM", "SEMESTER-LONG PROJECT"],
     overview:
-      "I returned to BNY for a second internship, this time on the infrastructure side, and was selected as my team's lead. I coordinate our planning and lead cloud and network design for a semester-long project: a highly available 3-tier Azure architecture for an internal banking application, written as infrastructure as code in Terraform.",
-    builtLabel: "WHAT I'M DOING",
+      "I returned to BNY for a second internship, this time on the infrastructure side, and was selected as my team's lead. Over the semester, our 5-member team built a highly available 3-tier Azure architecture (web, application and data tiers) for an internal banking application, and I led its network design as infrastructure as code in Terraform.",
     built: [
-      "Leading task planning for the team and presenting our mid-term progress on project scope and architecture to engineering stakeholders.",
-      "Leading cloud and network design for our 5-member team, writing the infrastructure as code in Terraform.",
-      "Designing a 3-tier Azure architecture (web, application and data tiers) for an internal banking application, with redundancy at each tier for high availability.",
+      "Network design for the 3-tier Azure architecture, written as infrastructure as code in Terraform.",
+      "Two Azure VNets isolating the app and database tiers, with a private DNS zone limiting access to authorized IPs.",
+      "Prometheus and Grafana monitoring across 4 services, with email alerts on detected incidents.",
+      "Led task planning as team lead and presented our mid-term progress on scope and architecture to engineering stakeholders.",
     ],
-    stack: ["Azure", "Terraform", "Networking"],
-    note: "In progress — outcomes coming as the project ships.",
+    stack: ["Azure", "VNets", "Private DNS", "Terraform", "Prometheus", "Grafana"],
   },
   {
     role: "EXTERN",
@@ -73,20 +71,20 @@ const experiences: Experience[] = [
     badgeColor: "#e23b3b",
     logoInitial: "B",
     hook: "An AI incident-response team that finds faults, proposes fixes, and digs for root causes.",
-    meta: ["4-PERSON TEAM"],
+    meta: ["4-PERSON AGILE TEAM"],
     overview:
       "When a service misbehaves, engineers lose time jumping between monitoring tools to find out why. Our team built a system that detects anomalies in real time and hands them to AI agents that suggest fixes and trace root causes. I owned fault detection and agent design end to end for the 4-agent system.",
     built: [
-      "Anomaly detection: an Isolation Forest (300+ trees) trained on 4,000+ telemetry points across 8 features, flagging latency and Docker faults across 4 services and triggering the response pipeline.",
+      "Anomaly detection: an Isolation Forest (300+ trees) trained on 4,000+ telemetry points from AppDynamics, Grafana and Prometheus, flagging latency and Docker faults across 4 services in real time and triggering the response pipeline.",
       "A two-stage agent system: a first agent packages AppDynamics data to propose targeted fixes; if that fails, a 3-agent system uses Prometheus context and Git history to surface root causes and alternatives.",
-      "A Google Gemini fallback that queries incident and anomaly context from PostgreSQL with SQL.",
+      "A Google Gemini fallback that queries incident context from PostgreSQL.",
       "A React and Grafana dashboard showing time-series telemetry across all 4 services.",
     ],
     results: [
       "Resolved 500+ injected faults across fault-injection tests.",
       "Presented the final demo and system design to 40+ BNY employees and fielded live questions on architecture tradeoffs.",
     ],
-    stack: ["Python", "scikit-learn", "React", "AppDynamics", "Grafana", "Prometheus", "Docker", "Google Gemini", "PostgreSQL", "Git", "Jira"],
+    stack: ["Python", "scikit-learn", "React", "AppDynamics", "Grafana", "Prometheus", "Docker", "Google Gemini", "PostgreSQL", "Git", "Jira", "Agile"],
   },
   {
     role: "SOFTWARE ENGINEER INTERN",
@@ -98,7 +96,7 @@ const experiences: Experience[] = [
     hook: "Predicting glovebox safety risks before they happen.",
     meta: ["MIXED EMERGING TECHNOLOGY INTEGRATION LAB"],
     overview:
-      "Glovebox labs depend on stable conditions, and problems are easier to prevent than to clean up. I built a digital twin that simulates the system's telemetry and flags sustained anomalies that signal short-term risk. The results went into a research report approved by the program director.",
+      "Glovebox labs depend on stable conditions, and problems are easier to prevent than to clean up. I built a digital twin that simulates the system's telemetry and flags sustained anomalies that signal short-term risk. I documented the system in a technical report approved by the program director.",
     built: [
       "A Python digital twin simulating 3,600+ timesteps of glovebox telemetry.",
       "A feature selection process using regression analysis and variance inflation factor (VIF), reducing 8+ system variables to a statistically validated set.",
@@ -122,7 +120,7 @@ const experiences: Experience[] = [
     builtLabel: "WHAT I DID",
     built: [
       "Co-authored the paper, contributing dataset curation, model evaluations and visualizations.",
-      "Built tooling to measure weight change across LLM attention components, analyzing 15+ freezing configurations over 100+ fine-tuning experiments on UCF's ARCC HPC cluster.",
+      "Ran 100+ fine-tuning experiments on LLaMA, Mistral and Qwen in PyTorch on UCF's SLURM cluster, writing Python tooling to measure weight change across 15+ freezing configurations.",
       "Delivered multiple 45–50 minute presentations on deep learning research papers to the lab.",
     ],
     results: [
@@ -131,6 +129,7 @@ const experiences: Experience[] = [
       "Cuts training time by 20.4% versus full fine-tuning and 5.5% versus LoRA on average.",
     ],
     stack: ["Python", "PyTorch", "SLURM", "LLaMA-3.1-8B", "Mistral-7B", "Qwen3-8B"],
+    links: [{ label: "PAPER ON ARXIV", href: "https://arxiv.org/abs/2607.16637" }],
   },
   {
     role: "HONORS ORIENTATION AMBASSADOR",

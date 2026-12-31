@@ -29,7 +29,7 @@ const shelves: Shelf[] = [
     genre: "ALSO PLAYS",
     emoji: "🎷",
     artists: ["Tenor Saxophone", "Soprano Saxophone"],
-    note: "UCF Video Game Music Ensemble — 2 years performing video game and anime arrangements.",
+    note: "About 10 years on tenor sax, including 2 years with UCF's Video Game Music Ensemble performing video game and anime arrangements.",
   },
 ];
 

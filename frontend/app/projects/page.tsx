@@ -40,26 +40,30 @@ const projects: Project[] = [
       "Playtested with 10–15 players; shipped as an installable PWA with CI/CD auto-deploys to Vercel.",
     ],
     stack: ["TypeScript", "Next.js 16", "React 19", "Zustand", "Pitchy", "Web Audio API", "MongoDB Atlas", "Gemini", "ElevenLabs", "Vercel"],
-    // TODO: add { label: "PLAY IT", href: ... } and { label: "GITHUB", href: ... }
+    links: [{ label: "GITHUB", href: "https://github.com/GridGxly/SlayTheChoir" }],
+    // TODO: add { label: "PLAY IT", href: ... } once there's a public URL
   },
   {
     no: "#002",
     name: "GATESMITH",
     sprite: 681, // Aegislash — guards the gate; nothing gets past unverified
-    hook: "A quality check for quantum circuits — before you pay for hardware time.",
+    hook: "Quantum circuit optimization where AI proposes and the engine decides.",
     meta: ["KNIGHT HACKS", "OCT 2026", "3-PERSON TEAM"],
     overview:
-      "Quantum hardware time is expensive, and a Qiskit circuit can compile into far larger, noisier code than its source suggests. Gatesmith scores each circuit on a target device across several compile seeds, diagnoses where the cost comes from, and benchmarks it against public circuit suites. An improvement loop then lets AI models propose rewrites, but the engine decides: every proposal has to stay in scope, be proven equivalent, and score strictly better before it counts.",
+      "Quantum hardware time is expensive, and a Qiskit circuit can compile into far larger, noisier code than its source suggests. Gatesmith scores each circuit on a target device across 20 metrics, diagnoses where the cost comes from, and compares it against 119 public benchmark circuits. An improvement loop then lets AI models propose rewrites, but the engine decides: every proposal has to stay in scope, be proven equivalent, and score strictly better before it counts.",
     built: [
-      "The FastAPI backend, with a durable SQLite job queue and asynchronous workers running on Docker.",
       "The \"AI proposes, engine decides\" loop, where circuit rewrites from 4 open-weight LLMs must pass exact equivalence checks before they're accepted.",
+      "A Qiskit engine that scores circuits on 20 metrics against 119 benchmarks.",
+      "Qiskit Aer built for AMD ROCm GPUs.",
+      "The FastAPI backend, with a durable SQLite job queue on Docker, plus a GitHub App that posts Gemini code review comments on pull requests.",
       "CI/CD in GitHub Actions that deploys only commits passing nearly 1,000 tests.",
     ],
     results: [
       "Equivalence checks caught 102 of 104 invalid LLM rewrites before they could count.",
-      "Every deploy gated on a suite of nearly 1,000 passing tests.",
+      "A deterministic optimization pass cut one benchmark's two-qubit gates by 17%.",
+      "28-qubit simulation ran 6.7× faster on AMD GPUs than on CPU.",
     ],
-    stack: ["Python", "FastAPI", "SQLite", "Docker", "GitHub Actions", "Qiskit", "Hugging Face"],
+    stack: ["Python", "Qiskit", "FastAPI", "SQLite", "Docker", "GitHub Actions", "AMD ROCm", "Gemini", "Hugging Face"],
     links: [
       { label: "GITHUB", href: "https://github.com/GatesmithKnightHacks/Gatesmith" },
       { label: "SITE", href: "https://gatesmith.work" },
@@ -69,16 +73,17 @@ const projects: Project[] = [
     no: "#003",
     name: "SIGNALFORGE",
     sprite: 65, // Alakazam — foresight
-    hook: "A team of AI agents that researches prediction markets for you.",
+    hook: "A multi-agent AI system that researches Kalshi prediction markets for you.",
     meta: ["UC BERKELEY AI HACKATHON", "JUN 2026"],
     overview:
       "Prediction markets like Kalshi cover everything from interest rates to sports to pop culture, and no single model handles all of them well. SignalForge routes each question to the agent best suited for it: an orchestration agent classifies the query as financial, sports or culture, then hands it to a specialized agent for targeted analysis.",
     built: [
       "The system architecture and integration, end to end.",
-      "The orchestration agent and 2 of the 3 category agents, built independently.",
+      "The orchestration agent and 2 of the 3 category agents with the Claude API, built independently.",
+      "The React/Next.js interface.",
     ],
     results: ["Delivered the final demo to Fetch.ai stakeholders."],
-    stack: ["Python", "Claude API", "Fetch.ai", "Browserbase", "Redis"],
+    stack: ["Python", "Claude API", "Fetch.ai", "Browserbase", "Redis", "React", "Next.js"],
     links: [{ label: "GITHUB", href: "https://github.com/sewonm/BerkeleyAIHackathon2026" }],
   },
   {
@@ -91,7 +96,7 @@ const projects: Project[] = [
       "Finding the right audio sample usually means scrolling through folders of file names. OBI lets users search a sound library by describing what they want. It embeds audio and text into the same space with CLAP, so a text query can find matching sounds through a Qdrant vector search.",
     built: [
       "The Next.js/TypeScript frontend: auth flows, profile state management, and real-time search filters and parameter tuning backed by FastAPI endpoints.",
-      "A curated, structured dataset of 1,000+ audio samples powering the vector search pipeline.",
+      "A curated 1,000+ sample audio dataset powering Qdrant vector search on CLAP embeddings.",
     ],
     results: [
       "Shipped a production-facing demo to 50+ users.",

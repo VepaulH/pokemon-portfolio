@@ -20,7 +20,7 @@ const bodyFont = Nunito({
 export const metadata: Metadata = {
   title: "Vepaul Hariprashad · Pokémon Portfolio",
   description:
-    "Vepaul Hariprashad — CS + Data Science at UCF. Software engineering, AI research and projects, presented as a Pokémon battle.",
+    "Vepaul Hariprashad — Software, Infrastructure & ML Engineer, CS + Data Science at UCF. Experience, projects and research, presented as a Pokémon battle.",
 };
 
 export default function RootLayout({
