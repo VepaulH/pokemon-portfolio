@@ -431,6 +431,14 @@ body {
   animation-delay: var(--delay, 0ms);
 }
 
+/* Quick, delay-free entrance for content that swaps in place */
+@keyframes pkmn-fade-up {
+  from { opacity: 0; translate: 0 8px; }
+}
+.pkmn-fade-up {
+  animation: pkmn-fade-up 280ms var(--ease-out-soft) both;
+}
+
 /* Children of .pkmn-stagger rise in one after another */
 .pkmn-stagger > * {
   animation: pkmn-rise 560ms var(--ease-out-soft) both;
@@ -983,6 +991,564 @@ body {
   background: var(--pkmn-box-border);
   color: white;
   transform: translateY(-2px) scale(1.04);
+}
+
+/* Type-colored filter chips — pass --type-bg / --type-fg via inline style */
+.pkmn-type-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 0.4rem;
+  padding: 0.4rem 0.55rem;
+}
+/* Phones: the chip row scrolls sideways instead of stacking 4 rows deep */
+.pkmn-chip-row {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0.75rem;
+  mask-image: linear-gradient(90deg, black 85%, transparent);
+}
+.pkmn-chip-row::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) {
+  .pkmn-chip-row { flex-wrap: wrap; overflow: visible; mask-image: none; }
+}
+.pkmn-type-chip[aria-pressed="true"] {
+  background: var(--type-bg, var(--pkmn-box-border));
+  color: var(--type-fg, white);
+}
+.pkmn-type-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--pkmn-box-border);
+  background: var(--type-bg);
+}
+.pkmn-type-chip[aria-pressed="true"] .pkmn-type-dot {
+  background: white;
+}
+.pkmn-chip-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5em;
+  padding: 0.15em 0.35em;
+  margin-left: 0.1rem;
+  border-radius: 999px;
+  font-size: 0.85em;
+  line-height: 1;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Skills — move grid + detail screen                                         */
+/* -------------------------------------------------------------------------- */
+
+.pkmn-move {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+  min-height: 3.6rem;
+  padding: 0.55rem 0.6rem 0.5rem;
+  border-radius: 8px;
+  border: 3px solid var(--pkmn-box-border);
+  background: var(--type-bg);
+  color: var(--type-fg);
+  text-align: left;
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -3px 0 var(--type-dark),
+    2px 2px 0 rgba(0, 0, 0, 0.25);
+  transition:
+    transform 160ms var(--ease-out-soft),
+    box-shadow 160ms ease,
+    filter 160ms ease;
+}
+.pkmn-move:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -3px 0 var(--type-dark),
+    3px 4px 0 rgba(0, 0, 0, 0.25);
+}
+.pkmn-move:active {
+  transform: translate(1px, 1px);
+}
+.pkmn-move[aria-selected="true"] {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.9),
+    inset 0 -4px 0 var(--type-dark),
+    0 0 0 3px var(--pkmn-box-border),
+    4px 5px 0 3px rgba(0, 0, 0, 0.2);
+}
+.pkmn-move:focus-visible {
+  outline: 3px solid var(--pkmn-accent-blue);
+  outline-offset: 4px;
+}
+.pkmn-move-cursor {
+  width: 0;
+  overflow: hidden;
+  opacity: 0;
+  flex-shrink: 0;
+  font-size: 9px;
+  transition: width 180ms var(--ease-out-soft), opacity 180ms ease;
+}
+.pkmn-move[aria-selected="true"] .pkmn-move-cursor {
+  width: 0.9em;
+  opacity: 1;
+  animation: pkmn-blink 1s steps(2, end) infinite;
+}
+
+.pkmn-move-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  color: var(--type-fg);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 60%),
+    var(--type-bg);
+  border-bottom: 3px solid var(--pkmn-box-border);
+  box-shadow: inset 0 -4px 0 var(--type-dark);
+  transition: background-color 300ms ease;
+}
+
+/* "USED IN" rows — link to the project / role */
+.pkmn-usage {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 6px;
+  border: 2px solid var(--pkmn-box-border);
+  background: white;
+  transition:
+    translate 200ms var(--ease-out-soft),
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.15);
+}
+.pkmn-usage:hover,
+.pkmn-usage:focus-visible {
+  translate: 3px 0;
+  background: #fff6d5;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+  outline: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Shared bits — device chassis, segmented toggle                             */
+/* -------------------------------------------------------------------------- */
+
+/* Colored hardware shell (like .pkmn-dex) — set --device-top / --device-bot */
+.pkmn-device {
+  background: linear-gradient(180deg, var(--device-top, #2aa6c4) 0%, var(--device-bot, #1d8aa8) 100%);
+  border: 4px solid var(--pkmn-box-border);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.2),
+    6px 8px 0 rgba(0, 0, 0, 0.3);
+}
+
+.pkmn-segment {
+  display: inline-flex;
+  border: 2px solid var(--pkmn-box-border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+}
+.pkmn-segment > button {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  padding: 0.45rem 0.65rem;
+  background: white;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.pkmn-segment > button + button {
+  border-left: 2px solid var(--pkmn-box-border);
+}
+.pkmn-segment > button:hover {
+  background: #fff6d5;
+}
+.pkmn-segment > button[aria-pressed="true"] {
+  background: var(--pkmn-box-border);
+  color: white;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Experience — badge case + route map                                        */
+/* -------------------------------------------------------------------------- */
+
+.pkmn-case-slot {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed rgba(0, 0, 0, 0.3);
+  background: rgba(0, 0, 0, 0.06);
+  color: rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  transition: transform 200ms var(--ease-out-back);
+}
+.pkmn-case-slot:hover {
+  transform: scale(1.18);
+}
+.pkmn-case-slot.is-earned {
+  border: 2px solid var(--pkmn-box-border);
+  background: var(--accent);
+  color: white;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 1px 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* The map screen: grass tiles, a faint grid, trees, a pond and the road */
+.pkmn-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 10 / 6;
+  border-radius: 8px;
+  border: 3px solid var(--pkmn-box-border);
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.045) 1px, transparent 1px) 0 0 / 18px 18px,
+    linear-gradient(90deg, rgba(0, 0, 0, 0.045) 1px, transparent 1px) 0 0 / 18px 18px,
+    radial-gradient(ellipse at 50% 45%, #9edb78 0%, #7cc95a 60%, #63b345 100%);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+@media (min-width: 768px) {
+  .pkmn-map { aspect-ratio: 10 / 3; }
+}
+.pkmn-tree {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  border: 2px solid #24571f;
+  background: radial-gradient(circle at 35% 30%, #6fcf5a 0 25%, #3f9a39 26% 100%);
+  box-shadow: 1px 3px 0 rgba(0, 0, 0, 0.18);
+}
+.pkmn-pond {
+  position: absolute;
+  right: -30px;
+  bottom: -26px;
+  width: 150px;
+  height: 70px;
+  border-radius: 50%;
+  border: 3px solid #2f6fa8;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.25) 0 2px, transparent 2px 9px),
+    #5aaee6;
+}
+.pkmn-road-edge,
+.pkmn-road,
+.pkmn-road-dash {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.pkmn-road-edge { stroke: #7a5a28; stroke-width: 20px; }
+.pkmn-road { stroke: #eccb7e; stroke-width: 14px; }
+.pkmn-road-dash {
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 2px;
+  stroke-dasharray: 6 10;
+}
+
+.pkmn-stop {
+  position: absolute;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  z-index: 1;
+}
+.pkmn-stop-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: var(--accent);
+  border: 3px solid var(--pkmn-box-border);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 2px 3px 0 rgba(0, 0, 0, 0.3);
+  transition: transform 260ms var(--ease-out-back);
+}
+@media (min-width: 640px) {
+  .pkmn-stop-badge { width: 40px; height: 40px; }
+}
+.pkmn-stop:hover .pkmn-stop-badge,
+.pkmn-stop:focus-visible .pkmn-stop-badge {
+  transform: translateY(-3px) rotate(-6deg);
+}
+.pkmn-stop:focus-visible { outline: none; }
+.pkmn-stop:focus-visible .pkmn-stop-badge {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+.pkmn-stop.is-here .pkmn-stop-badge::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 12px;
+  border: 3px solid white;
+  animation: pkmn-ring 1.6s ease-out infinite;
+}
+.pkmn-stop-badge { position: relative; }
+.pkmn-stop-label {
+  position: absolute;
+  top: 100%;
+  margin-top: 5px;
+  font-size: 7px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid var(--pkmn-box-border);
+}
+@media (min-width: 640px) {
+  .pkmn-stop-label { font-size: 8px; }
+}
+.pkmn-stop.is-here .pkmn-stop-label {
+  background: var(--pkmn-box-border);
+  color: white;
+}
+
+/* Lucario — positioned on a waypoint; left/top transition per road leg */
+.pkmn-walker {
+  position: absolute;
+  z-index: 2;
+  width: 40px;
+  height: 54px;
+  margin: -64px 0 0 -20px;
+  pointer-events: none;
+  transition-property: left, top;
+  transition-timing-function: linear;
+}
+.pkmn-walker::before {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 0;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+}
+.pkmn-walker img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  transition: transform 120ms ease;
+}
+@media (min-width: 640px) {
+  .pkmn-walker { width: 56px; height: 76px; margin: -88px 0 0 -28px; }
+}
+@keyframes pkmn-walk-hop {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+.pkmn-walker.is-walking img {
+  animation: pkmn-walk-hop 260ms ease-in-out infinite;
+}
+
+/* -------------------------------------------------------------------------- */
+/* START menu                                                                 */
+/* -------------------------------------------------------------------------- */
+
+.pkmn-start-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: white;
+  background: linear-gradient(180deg, #3b3b48 0%, #23232c 100%);
+  border: 3px solid #121218;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.4),
+    3px 3px 0 rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out-soft), box-shadow 140ms ease;
+}
+.pkmn-start-btn:hover,
+.pkmn-start-btn:focus-visible {
+  transform: translate(-1px, -2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.4),
+    5px 6px 0 rgba(0, 0, 0, 0.3);
+}
+.pkmn-start-btn:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+.pkmn-start-btn:active {
+  transform: translate(2px, 2px);
+}
+
+.pkmn-start-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgba(10, 10, 20, 0.28);
+  animation: pkmn-fade-in 160ms ease both;
+}
+.pkmn-start-backdrop.is-closing {
+  animation: pkmn-fade-out 160ms ease both;
+}
+@keyframes pkmn-menu-in {
+  from { opacity: 0; translate: 28px 0; }
+}
+@keyframes pkmn-menu-out {
+  to { opacity: 0; translate: 28px 0; }
+}
+.pkmn-start-panel {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: min(260px, calc(100vw - 32px));
+  padding: 0.9rem 0.75rem 0.75rem;
+  animation: pkmn-menu-in 220ms var(--ease-out-soft) both;
+}
+.pkmn-start-backdrop.is-closing .pkmn-start-panel {
+  animation: pkmn-menu-out 160ms ease-in both;
+}
+.pkmn-start-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 0.5rem;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.pkmn-start-item:hover,
+.pkmn-start-item:focus-visible {
+  background: #fff6d5;
+  border-color: var(--pkmn-box-border);
+  outline: none;
+}
+.pkmn-start-cursor {
+  width: 0.8em;
+  font-size: 9px;
+  color: var(--pkmn-accent-red);
+  opacity: 0;
+}
+.pkmn-start-item:hover .pkmn-start-cursor,
+.pkmn-start-item:focus-visible .pkmn-start-cursor {
+  opacity: 1;
+  animation: pkmn-blink 1s steps(2, end) infinite;
+}
+.pkmn-start-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 6px;
+  border: 2px solid var(--pkmn-box-border);
+  background: var(--icon-bg);
+  color: white;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4);
+}
+.pkmn-start-here {
+  font-size: 7px;
+  padding: 0.2rem 0.35rem;
+  border-radius: 3px;
+  background: var(--pkmn-box-border);
+  color: white;
+}
+.pkmn-start-progress {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 2px dashed rgba(0, 0, 0, 0.15);
+}
+.pkmn-start-progress > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: center;
+  padding: 0.45rem;
+  border-radius: 6px;
+  background: var(--pkmn-box-inner);
+  border: 2px solid var(--pkmn-box-border);
+}
+.pkmn-start-progress dt {
+  font-size: 7px;
+  letter-spacing: 0.12em;
+  color: var(--pkmn-text-muted);
+}
+.pkmn-start-progress dd {
+  font-size: 11px;
+}
+
+/* Trading-card tilt + holo glare (HoloTilt.tsx) */
+.pkmn-tilt {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 500ms var(--ease-out-soft);
+}
+.pkmn-tilt.is-tilting {
+  transition: transform 90ms linear;
+}
+.pkmn-tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  background:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.5), transparent 45%),
+    linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(255, 90, 200, 0.16) 36%,
+      rgba(80, 220, 255, 0.18) 50%,
+      rgba(255, 235, 80, 0.16) 64%,
+      transparent 80%
+    );
+  background-size: 100% 100%, 220% 220%;
+  background-position: center, var(--mx, 50%) var(--my, 50%);
+  mix-blend-mode: soft-light;
+}
+.pkmn-tilt.is-tilting .pkmn-tilt-glare {
+  opacity: 1;
 }
 
 /* Floating hop for little sprites (games list, etc.) */

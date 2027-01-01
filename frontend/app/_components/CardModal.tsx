@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { HoloTilt } from "./HoloTilt";
 
 type Props = {
   image: string;
@@ -48,10 +49,12 @@ export function CardModal({ image, message, onClose, large = false }: Props) {
         <p className="text-[10px] sm:text-[11px] tracking-wider text-center leading-relaxed">
           {message}
         </p>
-        <div className="pkmn-holo w-full rounded border-2 border-pkmn-box-border">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={image} alt="card" className="block w-full" />
-        </div>
+        <HoloTilt className="w-full" max={large ? 5 : 12}>
+          <div className="pkmn-holo w-full rounded border-2 border-pkmn-box-border">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={image} alt="card" className="block w-full" />
+          </div>
+        </HoloTilt>
         <button className="pkmn-btn text-[9px] tracking-wider" onClick={close} autoFocus>
           CLOSE
         </button>

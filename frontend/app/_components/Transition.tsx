@@ -43,11 +43,13 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     (href, color) => {
       if (phase !== "idle") return;
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduceMotion || href === pathname) {
+      // Compare paths only — links like /projects#gatesmith land on /projects.
+      const path = href.split(/[?#]/)[0] || "/";
+      if (reduceMotion || path === pathname) {
         router.push(href);
         return;
       }
-      target.current = href;
+      target.current = path;
       setAccent(color ?? "var(--pkmn-proj)");
       setPhase("cover");
       window.setTimeout(() => {

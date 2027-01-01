@@ -1,166 +1,104 @@
 "use client";
 
-import { CSSProperties, useState } from "react";
+import { CSSProperties, useEffect, useRef, useState } from "react";
 import { PageFrame } from "../_components/PageFrame";
 import { BadgeIcon } from "../_components/MenuIcons";
 import { OrgLogo } from "../_components/OrgLogo";
-import { EntryDetail, type Entry } from "../_components/EntryDetail";
+import { EntryDetail } from "../_components/EntryDetail";
+import { record, useProgress } from "../_components/progress";
+import { experiences, type Experience } from "../_data/experience";
 
 const ACCENT = "var(--pkmn-exp)";
 const ACCENT_DARK = "var(--pkmn-exp-dark)";
 
 /**
- * EXPERIENCE — a trail of GYM BADGES, one per role. Each badge sits on a
- * timeline; click a card to expand the full write-up. Edit `experiences` below.
+ * EXPERIENCE — a town-map ROUTE with one stop per role, oldest → newest.
+ * Pick a stop and Lucario walks there along the road; each stop you visit
+ * earns its gym badge (saved in localStorage). LIST switches back to the
+ * classic expandable timeline. Edit the roles in app/_data/experience.ts.
  */
 
-type Experience = Entry & {
-  role: string;
-  org: string;
-  location: string;
-  dateRange: string;
-  /** Still in this role — gets a pulsing badge. */
-  current?: boolean;
-  /** Badge color, like the different gym badges. */
-  badgeColor: string;
-  logoInitial?: string; // letter shown on the org tile
-};
+/** Chronological, left → right. */
+const stops = [...experiences].reverse();
 
-const experiences: Experience[] = [
-  {
-    role: "INFRASTRUCTURE ENGINEER INTERN",
-    org: "BNY",
-    location: "ORLANDO, FL",
-    dateRange: "AUG 2026 — NOV 2026",
-    badgeColor: "#f6b800",
-    logoInitial: "B",
-    hook: "Network design for a highly available 3-tier Azure architecture, written in Terraform.",
-    meta: ["TEAM LEAD", "5-MEMBER TEAM", "SEMESTER-LONG PROJECT"],
-    overview:
-      "I returned to BNY for a second internship, this time on the infrastructure side, and was selected as my team's lead. Over the semester, our 5-member team built a highly available 3-tier Azure architecture (web, application and data tiers) for an internal banking application, and I led its network design as infrastructure as code in Terraform.",
-    built: [
-      "Network design for the 3-tier Azure architecture, written as infrastructure as code in Terraform.",
-      "Two Azure VNets isolating the app and database tiers, with a private DNS zone limiting access to authorized IPs.",
-      "Prometheus and Grafana monitoring across 4 services, with email alerts on detected incidents.",
-      "Led task planning as team lead and presented our mid-term progress on scope and architecture to engineering stakeholders.",
-    ],
-    stack: ["Azure", "VNets", "Private DNS", "Terraform", "Prometheus", "Grafana"],
-  },
-  {
-    role: "EXTERN",
-    org: "SERVICENOW",
-    location: "REMOTE",
-    dateRange: "JUN 2026 — JUL 2026",
-    badgeColor: "#62d26f",
-    logoInitial: "S",
-    hook: "Hands-on exposure to enterprise development and infrastructure ecosystems.",
-    meta: [],
-    overview:
-      "Selected for a ServiceNow externship providing exposure to modern development and infrastructure ecosystems.",
-    builtLabel: "WHAT I DID",
-    built: [
-      "Developed proficiency in enterprise technology tools, platform workflows, and industry best practices through hands-on learning.",
-    ],
-    stack: [],
-  },
-  {
-    role: "SOFTWARE ENGINEER INTERN",
-    org: "BNY",
-    location: "ORLANDO, FL",
-    dateRange: "JAN 2026 — APR 2026",
-    badgeColor: "#e23b3b",
-    logoInitial: "B",
-    hook: "An AI incident-response team that finds faults, proposes fixes, and digs for root causes.",
-    meta: ["4-PERSON AGILE TEAM"],
-    overview:
-      "When a service misbehaves, engineers lose time jumping between monitoring tools to find out why. Our team built a system that detects anomalies in real time and hands them to AI agents that suggest fixes and trace root causes. I owned fault detection and agent design end to end for the 4-agent system.",
-    built: [
-      "Anomaly detection: an Isolation Forest (300+ trees) trained on 4,000+ telemetry points from AppDynamics, Grafana and Prometheus, flagging latency and Docker faults across 4 services in real time and triggering the response pipeline.",
-      "A two-stage agent system: a first agent packages AppDynamics data to propose targeted fixes; if that fails, a 3-agent system uses Prometheus context and Git history to surface root causes and alternatives.",
-      "A Google Gemini fallback that queries incident context from PostgreSQL.",
-      "A React and Grafana dashboard showing time-series telemetry across all 4 services.",
-    ],
-    results: [
-      "Resolved 500+ injected faults across fault-injection tests.",
-      "Presented the final demo and system design to 40+ BNY employees and fielded live questions on architecture tradeoffs.",
-    ],
-    stack: ["Python", "scikit-learn", "React", "AppDynamics", "Grafana", "Prometheus", "Docker", "Google Gemini", "PostgreSQL", "Git", "Jira", "Agile"],
-  },
-  {
-    role: "SOFTWARE ENGINEER INTERN",
-    org: "METIL @ UCF — LAB SAFETY DIGITAL TWIN",
-    location: "ORLANDO, FL",
-    dateRange: "DEC 2025 — JAN 2026",
-    badgeColor: "#2f7fe6",
-    logoInitial: "U",
-    hook: "Predicting glovebox safety risks before they happen.",
-    meta: ["MIXED EMERGING TECHNOLOGY INTEGRATION LAB"],
-    overview:
-      "Glovebox labs depend on stable conditions, and problems are easier to prevent than to clean up. I built a digital twin that simulates the system's telemetry and flags sustained anomalies that signal short-term risk. I documented the system in a technical report approved by the program director.",
-    built: [
-      "A Python digital twin simulating 3,600+ timesteps of glovebox telemetry.",
-      "A feature selection process using regression analysis and variance inflation factor (VIF), reducing 8+ system variables to a statistically validated set.",
-      "A logistic regression classifier that predicts whether the space is safe.",
-      "Temporal persistence on the Isolation Forest, so it flags only sustained anomalies rather than one-off spikes.",
-    ],
-    results: ["0.9 ROC-AUC predicting whether the space was safe."],
-    stack: ["Python", "scikit-learn", "Pandas", "NumPy", "Matplotlib"],
-  },
-  {
-    role: "UNDERGRADUATE RESEARCH ASSISTANT",
-    org: "UCF INSTITUTE OF AI — TOPOTUNER",
-    location: "ORLANDO, FL",
-    dateRange: "MAR 2025 — JUN 2026",
-    badgeColor: "#a55dd8",
-    logoInitial: "U",
-    hook: "Using topology to decide which parts of an LLM are worth training.",
-    meta: ["ON ARXIV", "UNDER REVIEW AT ICLR 2027"],
-    overview:
-      "Full fine-tuning updates every weight in a large language model, which is expensive. LoRA cuts the cost but doesn't say which parts of the model actually need to change. TopoTuner treats each attention projection matrix as a point cloud and tracks how its topological shape changes during fine-tuning, measured with persistent homology and Wasserstein distances. It learns which matrices to freeze, and that freezing profile transfers to new datasets.",
-    builtLabel: "WHAT I DID",
-    built: [
-      "Co-authored the paper, contributing dataset curation, model evaluations and visualizations.",
-      "Ran 100+ fine-tuning experiments on LLaMA, Mistral and Qwen in PyTorch on UCF's SLURM cluster, writing Python tooling to measure weight change across 15+ freezing configurations.",
-      "Delivered multiple 45–50 minute presentations on deep learning research papers to the lab.",
-    ],
-    results: [
-      "Competitive with full fine-tuning while training only 1–2% of parameters.",
-      "Outperforms LoRA in 7 of 9 model-dataset settings across LLaMA-3.1-8B, Mistral-7B-v0.3 and Qwen3-8B-Base.",
-      "Cuts training time by 20.4% versus full fine-tuning and 5.5% versus LoRA on average.",
-    ],
-    stack: ["Python", "PyTorch", "SLURM", "LLaMA-3.1-8B", "Mistral-7B", "Qwen3-8B"],
-    links: [{ label: "PAPER ON ARXIV", href: "https://arxiv.org/abs/2607.16637" }],
-  },
-  {
-    role: "HONORS ORIENTATION AMBASSADOR",
-    org: "UCF BURNETT HONORS COLLEGE",
-    location: "ORLANDO, FL",
-    dateRange: "APR 2025 — JUL 2026",
-    badgeColor: "#e8749a",
-    logoInitial: "U",
-    hook: "Mentoring incoming Honors CS freshmen.",
-    meta: ["15 MENTEES"],
-    overview:
-      "Served as a mentor for 15 incoming freshmen in the Honors program majoring in Computer Science.",
-    builtLabel: "WHAT I DID",
-    built: [
-      "Met individually with each student through June to advise on courses, the honors curriculum, and answer questions about navigating UCF.",
-    ],
-    stack: [],
-  },
+// Map geometry in a 1000 × 300 box; the road zig-zags between two rows.
+const MAP_W = 1000;
+const MAP_H = 300;
+const nodes = stops.map((_, i) => ({
+  x: 100 + (i * (MAP_W - 200)) / Math.max(1, stops.length - 1),
+  y: i % 2 === 0 ? 215 : 125,
+}));
+// Town-map roads run along the grid: across, up/down, across.
+// waypoints[3 * i] is stop i; the two in between are the road's corners.
+const waypoints = nodes.flatMap((n, i) => {
+  const next = nodes[i + 1];
+  if (!next) return [n];
+  const midX = (n.x + next.x) / 2;
+  return [n, { x: midX, y: n.y }, { x: midX, y: next.y }];
+});
+const roadPoints = waypoints.map((p) => `${p.x},${p.y}`).join(" ");
+const pct = (p: { x: number; y: number }) => ({ left: `${(p.x / MAP_W) * 100}%`, top: `${(p.y / MAP_H) * 100}%` });
+
+const WALK_MS_PER_UNIT = 1.5;
+
+const WALKER_SPRITE =
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/448.gif";
+
+// Decorative trees, placed clear of the road (percent coordinates).
+const TREES = [
+  [4, 12], [10, 22], [16, 9], [36, 12], [42, 21], [48, 8], [70, 12], [76, 22], [82, 9],
+  [14, 90], [22, 85], [30, 93], [54, 90], [61, 85], [66, 93],
 ];
 
-export default function ExperiencePage() {
-  const [open, setOpen] = useState<Set<number>>(() => new Set([0]));
-  const allOpen = open.size === experiences.length;
+const shortDate = (range: string) => {
+  const [month, year] = range.split(" — ")[0].split(" ");
+  return year ? `${month} '${year.slice(-2)}` : month;
+};
 
-  const toggle = (i: number) =>
-    setOpen((prev) => {
-      const next = new Set(prev);
-      if (next.has(i)) next.delete(i);
-      else next.add(i);
-      return next;
-    });
+export default function ExperiencePage() {
+  const [view, setView] = useState<"route" | "list">("route");
+  const [selected, setSelected] = useState(stops.length - 1);
+  const [open, setOpen] = useState<Set<string>>(() => new Set([experiences[0].id]));
+  const progress = useProgress();
+
+  // Deep links from other pages, e.g. /experience#metil
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    const i = stops.findIndex((s) => s.id === id);
+    if (i < 0) return;
+    const t = window.setTimeout(() => {
+      setSelected(i);
+      setOpen((prev) => new Set(prev).add(id));
+    }, 350);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  // Visiting a stop earns its badge.
+  const selectedId = stops[selected].id;
+  useEffect(() => {
+    if (view === "route") record("badges", selectedId);
+  }, [view, selectedId]);
+
+  const go = (i: number) => setSelected(Math.max(0, Math.min(stops.length - 1, i)));
+
+  // ←/→ walk the route from anywhere on the page.
+  useEffect(() => {
+    if (view !== "route") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (document.querySelector('[role="dialog"]')) return;
+      if ((e.target as HTMLElement | null)?.closest("input, textarea, select, [contenteditable]")) return;
+      if (e.key === "ArrowRight") setSelected((s) => Math.min(stops.length - 1, s + 1));
+      else if (e.key === "ArrowLeft") setSelected((s) => Math.max(0, s - 1));
+      else return;
+      e.preventDefault();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [view]);
+
+  const earned = new Set(progress.badges);
+  const allOpen = open.size === experiences.length;
 
   return (
     <PageFrame
@@ -170,108 +108,321 @@ export default function ExperiencePage() {
       accentDark={ACCENT_DARK}
       titleIcon={<BadgeIcon className="w-6 h-6" />}
     >
-      {/* Badge case — every badge at a glance */}
+      {/* Badge case + view switch */}
       <div className="pkmn-box px-4 py-3 flex flex-wrap items-center gap-3">
-        <span className="text-[10px] tracking-widest">BADGES</span>
+        <span className="text-[10px] tracking-widest">
+          BADGES{" "}
+          <span className="text-pkmn-text-muted">
+            {stops.filter((s) => earned.has(s.id)).length}/{stops.length}
+          </span>
+        </span>
         <div className="flex flex-wrap gap-2">
-          {experiences.map((exp, i) => (
-            <button
-              key={i}
-              onClick={() => {
-                setOpen((prev) => new Set(prev).add(i));
-                document.getElementById(`exp-${i}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
-              }}
-              title={`${exp.role} — ${exp.org}`}
-              className="pkmn-spin-in w-7 h-7 rounded-full border-2 border-pkmn-box-border flex items-center justify-center hover:scale-125 transition-transform"
-              style={{ background: exp.badgeColor, "--delay": `${400 + i * 90}ms` } as CSSProperties}
-            >
-              <BadgeIcon className="w-4 h-4 text-white" />
-            </button>
-          ))}
+          {stops.map((exp, i) => {
+            const has = earned.has(exp.id);
+            return (
+              <button
+                key={`${exp.id}-${has}`}
+                onClick={() => {
+                  if (view === "route") go(i);
+                  else {
+                    setOpen((prev) => new Set(prev).add(exp.id));
+                    document.getElementById(exp.id)?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  }
+                }}
+                title={`${exp.role} — ${exp.org}`}
+                aria-label={`${exp.role} — ${exp.org}${has ? " (badge earned)" : ""}`}
+                className={`pkmn-case-slot ${has ? "is-earned pkmn-pop" : ""}`}
+                style={{ "--accent": exp.badgeColor, "--delay": `${i * 60}ms` } as CSSProperties}
+              >
+                <BadgeIcon className="w-4 h-4" />
+              </button>
+            );
+          })}
         </div>
-        <button
-          className="pkmn-btn ml-auto text-[9px] tracking-wider"
-          onClick={() =>
-            setOpen(allOpen ? new Set() : new Set(experiences.map((_, i) => i)))
-          }
-        >
-          {allOpen ? "COLLAPSE ALL" : "EXPAND ALL"}
-        </button>
+        <div className="ml-auto flex items-center gap-2">
+          {view === "list" && (
+            <button
+              className="pkmn-btn text-[9px] tracking-wider"
+              onClick={() => setOpen(allOpen ? new Set() : new Set(experiences.map((e) => e.id)))}
+            >
+              {allOpen ? "COLLAPSE ALL" : "EXPAND ALL"}
+            </button>
+          )}
+          <div className="pkmn-segment" role="group" aria-label="View">
+            <button aria-pressed={view === "route"} onClick={() => setView("route")}>
+              ROUTE
+            </button>
+            <button aria-pressed={view === "list"} onClick={() => setView("list")}>
+              LIST
+            </button>
+          </div>
+        </div>
       </div>
 
-      <ol className="pkmn-timeline flex flex-col gap-4 pkmn-stagger" style={{ "--stagger-base": "250ms" } as CSSProperties}>
-        {experiences.map((exp, i) => {
-          const isOpen = open.has(i);
-          return (
-            <li key={i} id={`exp-${i}`} className={`group flex gap-3 sm:gap-4 scroll-mt-6 ${isOpen ? "is-open" : ""}`}>
-              <div
-                className={`pkmn-badge mt-3 ${exp.current ? "is-current" : ""}`}
-                style={{ "--accent": exp.badgeColor } as CSSProperties}
-              >
-                <BadgeIcon className="w-6 h-6 text-white" />
-              </div>
+      {view === "route" ? (
+        <RouteView selected={selected} onSelect={go} earned={earned} />
+      ) : (
+        <ListView open={open} setOpen={setOpen} />
+      )}
+    </PageFrame>
+  );
+}
 
-              <article
-                className="pkmn-box pkmn-card flex-1 min-w-0 !p-0"
-                style={{ "--accent": exp.badgeColor } as CSSProperties}
-              >
-                <button
-                  className="w-full text-left px-5 pt-5 pb-4 flex flex-col gap-2 cursor-pointer"
-                  aria-expanded={isOpen}
-                  aria-controls={`exp-body-${i}`}
-                  onClick={() => toggle(i)}
-                >
-                  <div className="flex items-start gap-3 w-full">
-                    <OrgLogo initial={exp.logoInitial} accent={ACCENT_DARK} />
-                    <div className="min-w-0 flex-1">
-                      <h2 className="text-[11px] sm:text-[13px] tracking-wider leading-snug">
-                        {exp.role}
-                      </h2>
-                      <p className="mt-1 text-[9px] sm:text-[10px] text-pkmn-text-muted leading-snug">
-                        {exp.org} · {exp.location}
-                      </p>
-                    </div>
-                    <span
-                      className="pkmn-chevron text-[12px] mt-1 shrink-0"
-                      style={{ color: ACCENT_DARK }}
-                      aria-hidden
-                    >
-                      ▶
-                    </span>
-                  </div>
-                  <p className="pkmn-prose text-pkmn-text-muted italic">{exp.hook}</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    <span
-                      className="pkmn-tag"
-                      style={{ "--tag-bg": ACCENT, "--tag-fg": "#3a2200" } as CSSProperties}
-                    >
-                      {exp.dateRange}
-                    </span>
-                    {exp.current && (
-                      <span className="pkmn-tag" style={{ "--tag-bg": "#58d868" } as CSSProperties}>
-                        ● NOW
-                      </span>
-                    )}
-                    {exp.meta.map((m) => (
-                      <span key={m} className="pkmn-tag">
-                        {m}
-                      </span>
-                    ))}
-                  </div>
-                </button>
+/* -------------------------------------------------------------------------- */
+/* Route view                                                                 */
+/* -------------------------------------------------------------------------- */
 
-                <div id={`exp-body-${i}`} className={`pkmn-collapse ${isOpen ? "is-open" : ""}`}>
-                  <div>
-                    <div className="mx-5 pb-5 pt-4 border-t-2 border-dashed border-black/15">
-                      <EntryDetail entry={exp} accent={ACCENT} accentDark={ACCENT_DARK} />
-                    </div>
+function RouteView({
+  selected,
+  onSelect,
+  earned,
+}: {
+  selected: number;
+  onSelect: (i: number) => void;
+  earned: Set<string>;
+}) {
+  const exp = stops[selected];
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="pkmn-device" style={{ "--device-top": "#f6c21a", "--device-bot": "#d99a00" } as CSSProperties}>
+        <div className="flex items-center gap-3 mb-2.5 px-1 text-[9px] sm:text-[10px] tracking-widest text-[#3a2200]">
+          <span className="truncate">
+            {exp.org.split(" — ")[0]} · {exp.location}
+          </span>
+          <span className="ml-auto shrink-0">
+            STOP {selected + 1}/{stops.length}
+          </span>
+        </div>
+
+        <div className="pkmn-map" role="group" aria-label="Experience route">
+          {TREES.map(([x, y], i) => (
+            <span key={i} className="pkmn-tree" style={{ left: `${x}%`, top: `${y}%` }} aria-hidden />
+          ))}
+          <span className="pkmn-pond" aria-hidden />
+
+          <svg
+            viewBox={`0 0 ${MAP_W} ${MAP_H}`}
+            preserveAspectRatio="none"
+            className="absolute inset-0 w-full h-full"
+            aria-hidden
+          >
+            <polyline points={roadPoints} className="pkmn-road-edge" vectorEffect="non-scaling-stroke" />
+            <polyline points={roadPoints} className="pkmn-road" vectorEffect="non-scaling-stroke" />
+            <polyline points={roadPoints} className="pkmn-road-dash" vectorEffect="non-scaling-stroke" />
+          </svg>
+
+          {stops.map((s, i) => (
+            <button
+              key={s.id}
+              onClick={() => onSelect(i)}
+              className={`pkmn-stop ${i === selected ? "is-here" : ""} ${earned.has(s.id) ? "is-earned" : ""}`}
+              style={{ ...pct(nodes[i]), "--accent": s.badgeColor } as CSSProperties}
+              aria-label={`${s.role} — ${s.org}`}
+              aria-current={i === selected ? "location" : undefined}
+              title={`${s.role} — ${s.org}`}
+            >
+              <span className="pkmn-stop-badge">
+                <BadgeIcon className="w-4 h-4 sm:w-5 sm:h-5" />
+              </span>
+              <span className="pkmn-stop-label">{shortDate(s.dateRange)}</span>
+            </button>
+          ))}
+
+          <Walker target={selected * 3} />
+        </div>
+
+        <p className="mt-2 px-1 text-[8px] tracking-widest text-[#3a2200]/80 text-right">
+          ◀ ▶ TO WALK THE ROUTE
+        </p>
+      </div>
+
+      {/* The selected stop, always expanded */}
+      <article
+        key={exp.id}
+        className="pkmn-box pkmn-card pkmn-fade-up !p-0"
+        style={{ "--accent": exp.badgeColor } as CSSProperties}
+      >
+        <div className="px-5 pt-5 pb-4 flex flex-col gap-2">
+          <EntryHeader exp={exp} />
+        </div>
+        <div className="mx-5 pb-5 pt-4 border-t-2 border-dashed border-black/15">
+          <EntryDetail entry={exp} accent={ACCENT} accentDark={ACCENT_DARK} />
+          <div className="flex justify-between gap-2 pt-5">
+            <button
+              className="pkmn-btn text-[9px] tracking-wider disabled:opacity-40 disabled:pointer-events-none"
+              onClick={() => onSelect(selected - 1)}
+              disabled={selected === 0}
+            >
+              ◀ EARLIER
+            </button>
+            <button
+              className="pkmn-btn text-[9px] tracking-wider disabled:opacity-40 disabled:pointer-events-none"
+              onClick={() => onSelect(selected + 1)}
+              disabled={selected === stops.length - 1}
+            >
+              LATER ▶
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  );
+}
+
+/** Lucario walking the road, one corner at a time, toward waypoint `target`. */
+function Walker({ target }: { target: number }) {
+  const [at, setAt] = useState(target);
+  const [leg, setLeg] = useState({ ms: 0, facing: -1 });
+  const [walking, setWalking] = useState(false);
+  const atRef = useRef(target);
+  const targetRef = useRef(target);
+  const timer = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    targetRef.current = target;
+    if (timer.current !== undefined) return; // already walking — it'll pick up the new target
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const step = () => {
+      const from = atRef.current;
+      const to = targetRef.current;
+      if (from === to) {
+        timer.current = undefined;
+        setWalking(false);
+        return;
+      }
+      const next = reduce ? to : from + Math.sign(to - from);
+      const a = waypoints[from];
+      const b = waypoints[next];
+      const ms = reduce ? 0 : Math.max(60, (Math.abs(b.x - a.x) + Math.abs(b.y - a.y)) * WALK_MS_PER_UNIT);
+      atRef.current = next;
+      setLeg((l) => ({ ms, facing: b.x === a.x ? l.facing : b.x > a.x ? 1 : -1 }));
+      setAt(next);
+      setWalking(true);
+      timer.current = window.setTimeout(step, ms);
+    };
+    step();
+  }, [target]);
+
+  useEffect(
+    () => () => {
+      window.clearTimeout(timer.current);
+      timer.current = undefined;
+    },
+    [],
+  );
+
+  return (
+    <span
+      aria-hidden
+      className={`pkmn-walker ${walking ? "is-walking" : ""}`}
+      style={{ ...pct(waypoints[at]), transitionDuration: `${leg.ms}ms` } as CSSProperties}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={WALKER_SPRITE}
+        alt=""
+        className="pixelated"
+        style={{ transform: `scaleX(${-leg.facing})` }}
+      />
+    </span>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* List view — the original expandable timeline                              */
+/* -------------------------------------------------------------------------- */
+
+function ListView({
+  open,
+  setOpen,
+}: {
+  open: Set<string>;
+  setOpen: (fn: (prev: Set<string>) => Set<string>) => void;
+}) {
+  const toggle = (id: string) =>
+    setOpen((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
+  return (
+    <ol className="pkmn-timeline flex flex-col gap-4 pkmn-stagger" style={{ "--stagger-base": "100ms" } as CSSProperties}>
+      {experiences.map((exp) => {
+        const isOpen = open.has(exp.id);
+        return (
+          <li key={exp.id} id={exp.id} className={`group flex gap-3 sm:gap-4 scroll-mt-6 ${isOpen ? "is-open" : ""}`}>
+            <div
+              className={`pkmn-badge mt-3 ${exp.current ? "is-current" : ""}`}
+              style={{ "--accent": exp.badgeColor } as CSSProperties}
+            >
+              <BadgeIcon className="w-6 h-6 text-white" />
+            </div>
+
+            <article
+              className="pkmn-box pkmn-card flex-1 min-w-0 !p-0"
+              style={{ "--accent": exp.badgeColor } as CSSProperties}
+            >
+              <button
+                className="w-full text-left px-5 pt-5 pb-4 flex flex-col gap-2 cursor-pointer"
+                aria-expanded={isOpen}
+                aria-controls={`${exp.id}-body`}
+                onClick={() => toggle(exp.id)}
+              >
+                <EntryHeader exp={exp} chevron />
+              </button>
+
+              <div id={`${exp.id}-body`} className={`pkmn-collapse ${isOpen ? "is-open" : ""}`}>
+                <div>
+                  <div className="mx-5 pb-5 pt-4 border-t-2 border-dashed border-black/15">
+                    <EntryDetail entry={exp} accent={ACCENT} accentDark={ACCENT_DARK} />
                   </div>
                 </div>
-              </article>
-            </li>
-          );
-        })}
-      </ol>
-    </PageFrame>
+              </div>
+            </article>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function EntryHeader({ exp, chevron = false }: { exp: Experience; chevron?: boolean }) {
+  return (
+    <>
+      <div className="flex items-start gap-3 w-full">
+        <OrgLogo initial={exp.logoInitial} accent={ACCENT_DARK} />
+        <div className="min-w-0 flex-1">
+          <h2 className="text-[11px] sm:text-[13px] tracking-wider leading-snug">{exp.role}</h2>
+          <p className="mt-1 text-[9px] sm:text-[10px] text-pkmn-text-muted leading-snug">
+            {exp.org} · {exp.location}
+          </p>
+        </div>
+        {chevron && (
+          <span className="pkmn-chevron text-[12px] mt-1 shrink-0" style={{ color: ACCENT_DARK }} aria-hidden>
+            ▶
+          </span>
+        )}
+      </div>
+      <p className="pkmn-prose text-pkmn-text-muted italic">{exp.hook}</p>
+      <div className="flex flex-wrap gap-1.5">
+        <span className="pkmn-tag" style={{ "--tag-bg": ACCENT, "--tag-fg": "#3a2200" } as CSSProperties}>
+          {exp.dateRange}
+        </span>
+        {exp.current && (
+          <span className="pkmn-tag" style={{ "--tag-bg": "#58d868" } as CSSProperties}>
+            ● NOW
+          </span>
+        )}
+        {exp.meta.map((m) => (
+          <span key={m} className="pkmn-tag">
+            {m}
+          </span>
+        ))}
+      </div>
+    </>
   );
 }

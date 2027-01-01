@@ -2,6 +2,7 @@ import { CSSProperties } from "react";
 import { PageFrame } from "../../_components/PageFrame";
 import { TrainerCardIcon, PersonIcon } from "../../_components/MenuIcons";
 import { RESUME_URL } from "../../_components/resume";
+import { HoloTilt } from "../../_components/HoloTilt";
 
 const ACCENT = "var(--pkmn-about)";
 const ACCENT_DARK = "var(--pkmn-about-dark)";
@@ -56,38 +57,40 @@ export default function TrainerPage() {
       backHref="/about"
     >
       <div className="grid gap-4 md:grid-cols-3 pkmn-stagger">
-        <aside
-          className="pkmn-box pkmn-card md:col-span-1 flex flex-col gap-3"
-          style={{ "--accent": ACCENT } as CSSProperties}
-        >
-          <div className="flex items-center gap-2 mt-1">
-            <span className="pkmn-tile !w-8 !h-8">
-              <TrainerCardIcon className="w-5 h-5" />
-            </span>
-            <h2 className="text-[12px] tracking-wider">TRAINER CARD</h2>
-          </div>
-          <div
-            className="pkmn-holo aspect-square w-full max-w-[180px] mx-auto bg-pkmn-box-inner rounded flex items-center justify-center"
-            style={{ border: `3px solid ${ACCENT_DARK}` }}
+        <HoloTilt className="md:col-span-1" max={6}>
+          <aside
+            className="pkmn-box pkmn-card h-full flex flex-col gap-3"
+            style={{ "--accent": ACCENT } as CSSProperties}
           >
-            <PersonIcon className="w-16 h-16 opacity-20" />
-          </div>
-          <dl className="text-[10px] space-y-2">
-            <Row label="NAME" value={trainer.name} />
-            <Row label="TITLE" value={trainer.title} />
-            <Row label="FROM" value={trainer.hometown} />
-            <Row label="AGE" value={trainer.age} />
-            <Row label="JOURNEY" value={trainer.startedJourney} />
-            <Row label="CLASS" value="UCF '28" />
-            <Row label="FAV TYPE" value={trainer.favoriteType} />
-          </dl>
-          <dl className="mt-1 pt-3 space-y-2 text-[10px]" style={{ borderTop: `2px solid ${ACCENT}` }}>
-            <Row label="EMAIL" value={trainer.contact.email} href={`mailto:${trainer.contact.email}`} />
-            <Row label="GITHUB" value={trainer.contact.github} href={`https://${trainer.contact.github}`} />
-            <Row label="LINKED" value={trainer.contact.linkedin} href={`https://${trainer.contact.linkedin}`} />
-            <Row label="RESUME" value="VIEW PDF" href={RESUME_URL} />
-          </dl>
-        </aside>
+            <div className="flex items-center gap-2 mt-1">
+              <span className="pkmn-tile !w-8 !h-8">
+                <TrainerCardIcon className="w-5 h-5" />
+              </span>
+              <h2 className="text-[12px] tracking-wider">TRAINER CARD</h2>
+            </div>
+            <div
+              className="pkmn-holo aspect-square w-full max-w-[180px] mx-auto bg-pkmn-box-inner rounded flex items-center justify-center"
+              style={{ border: `3px solid ${ACCENT_DARK}` }}
+            >
+              <PersonIcon className="w-16 h-16 opacity-20" />
+            </div>
+            <dl className="text-[10px] space-y-2">
+              <Row label="NAME" value={trainer.name} />
+              <Row label="TITLE" value={trainer.title} />
+              <Row label="FROM" value={trainer.hometown} />
+              <Row label="AGE" value={trainer.age} />
+              <Row label="JOURNEY" value={trainer.startedJourney} />
+              <Row label="CLASS" value="UCF '28" />
+              <Row label="FAV TYPE" value={trainer.favoriteType} />
+            </dl>
+            <dl className="mt-1 pt-3 space-y-2 text-[10px]" style={{ borderTop: `2px solid ${ACCENT}` }}>
+              <Row label="EMAIL" value={trainer.contact.email} href={`mailto:${trainer.contact.email}`} />
+              <Row label="GITHUB" value={trainer.contact.github} href={`https://${trainer.contact.github}`} />
+              <Row label="LINKED" value={trainer.contact.linkedin} href={`https://${trainer.contact.linkedin}`} />
+              <Row label="RESUME" value="VIEW PDF" href={RESUME_URL} />
+            </dl>
+          </aside>
+        </HoloTilt>
 
         <article
           className="pkmn-box pkmn-card md:col-span-2 space-y-3"

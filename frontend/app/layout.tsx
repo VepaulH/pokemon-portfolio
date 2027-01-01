@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Nunito, Press_Start_2P } from "next/font/google";
 import "./globals.css";
 import { TransitionProvider } from "./_components/Transition";
+import { StartMenu } from "./_components/StartMenu";
 
 const pixelFont = Press_Start_2P({
   variable: "--font-pixel",
@@ -39,6 +40,7 @@ export default function RootLayout({
           <div className="relative z-10 flex flex-col flex-1">
             {children}
           </div>
+          <StartMenu />
         </TransitionProvider>
       </body>
     </html>

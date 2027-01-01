@@ -64,7 +64,8 @@ export function ResumeButton({ variant = "console", className = "", style }: Pro
   );
 }
 
-function ResumeModal({ onClose }: { onClose: () => void }) {
+/** The item-get dialog on its own — the START menu opens it too. Portal it to <body>. */
+export function ResumeModal({ onClose }: { onClose: () => void }) {
   const [closing, setClosing] = useState(false);
   const actions = useRef<(HTMLElement | null)[]>([]);
 
